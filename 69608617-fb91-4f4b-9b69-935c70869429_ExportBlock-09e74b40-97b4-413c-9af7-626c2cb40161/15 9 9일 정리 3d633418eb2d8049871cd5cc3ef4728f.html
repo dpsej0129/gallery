@@ -1,0 +1,4934 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>15. 9/9일 정리</title><meta name="data-notion-page-icon" content="💾"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%92%BE%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3d633418-eb2d-8049-871c-d5cc3ef4728f" class="page sans" data-notion-page-icon="💾"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="💾"></span></div><h1 class="page-title" dir="auto">15. 9/9일 정리</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3d633418-eb2d-80d5-ad63-c74639a1a489" class="" dir="auto">1. 목적 별 식단 추천</h1><p id="3d633418-eb2d-8046-99ff-f1903045485e" class="" dir="auto">다이어트, 운동, 근육 증량, 균형 식단 원하는 목적에 따라 추천하는 메뉴, 피해야 하는 메뉴, 식사 팁 등을 알려주는 기능이다.<br/><strong>대상</strong> : 다이어트, 운동, 근육 증량을 원하는 학생<br/><strong>예상 효과</strong> : 다이어트, 운동, 근육 증량을 원하는 학생이 목적을 좀 더 쉽게 이룰 수 있다</p><p id="3d633418-eb2d-80fe-bac0-ca12bc56921f" class="" dir="auto"><strong>링크</strong> : <a href="https://dpsej0129.github.io/mealrecommend/">https://dpsej0129.github.io/mealrecommend/</a></p><figure id="3d633418-eb2d-80c1-ad1a-c65134406c06" dir="ltr"><a href="https://dpsej0129.github.io/mealrecommend/" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">경안고등학교 급식정보</div><div class="bookmark-description">오늘 급식 메뉴를 바탕으로 자신의 목표에 맞게
+        어떤 음식을 우선해서 먹고, 어떤 음식은 조절하면 좋을지 확인해보세요.</div></div><div class="bookmark-href">https://dpsej0129.github.io/mealrecommend/</div></div></a></figure><figure id="3d633418-eb2d-800f-a643-edcaa07653e7" class="image" data-notion-image="image%2041.png" dir="ltr"><a href="image%2041.png"><img style="width:703.984375px" src="image%2041.png"/></a></figure><h1 id="3d633418-eb2d-8028-b79c-ce8b76dcdf5c" class="" dir="auto">2. 식단 평가</h1><p id="3d633418-eb2d-80d2-b689-d483de5d0767" class="" dir="auto">급식을 바탕으로 급식의 균형이 좋은지 맛있는지 등을 평가해주고 점수를 매겨주는 기능이다.</p><figure id="3d633418-eb2d-80f5-a01d-ed92f0f26555" class="image" data-notion-image="image%2042.png" dir="ltr"><a href="image%2042.png"><img style="width:703.96875px" src="image%2042.png"/></a></figure><h1 id="3d633418-eb2d-8075-b177-d4363331622a" class="" dir="auto">3. 식단 분류</h1><p id="3d633418-eb2d-8013-bccf-ef47f3523e5a" class="" dir="auto">식단을 주식, 반찬, 디저트, 국찌개 등으로 분류해주는 기능이다.</p><figure id="3d633418-eb2d-80b3-a801-dbe79e5b43da" class="image" data-notion-image="image%2043.png" dir="ltr"><a href="image%2043.png"><img style="width:703.96875px" src="image%2043.png"/></a></figure><h1 id="3d633418-eb2d-80e4-a2e0-ed43b804de20" class="" dir="auto">느낀점</h1><p id="3d633418-eb2d-804b-ae56-c728f3b002fd" class="" dir="auto">급식 정보를 알려주는 웹앱을 직접 바이브 코딩을 통해 제작해보고 거기에 아이디어 3가지를 직접 생각하여 기능을 추가하는 활동에서 처음에는 아이디어를 생각해내기 어려웠지만 점점 생각을 더 깊게 하다보니 많은 아이디어가 떠오르게 되었다.</p><h1 id="3d633418-eb2d-8093-adba-cc025e31a0f1" class="" dir="auto">식단 추천 코드</h1><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="3d633418-eb2d-8091-a73d-d3e287812dbf" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+
+  &lt;title&gt;경안고등학교 급식정보&lt;/title&gt;
+
+  &lt;style&gt;
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #10b981;
+      --red: #ef4444;
+      --orange: #f59e0b;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        &quot;Segoe UI&quot;,
+        &quot;Noto Sans KR&quot;,
+        sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      width: min(100% - 32px, 900px);
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      padding: 42px 0 60px;
+    }
+
+    .header-inner {
+      text-align: center;
+    }
+
+    .school-badge {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      opacity: 0.9;
+      font-size: 15px;
+    }
+
+    main {
+      padding: 28px 0 60px;
+      margin-top: -30px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+      margin-bottom: 20px;
+    }
+
+    .date-section {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    input[type=&quot;date&quot;] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input[type=&quot;date&quot;]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 0 20px;
+      background: var(--primary);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .quick-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-buttons button {
+      padding: 8px 13px;
+      background: #eef2ff;
+      color: var(--primary);
+      font-size: 13px;
+    }
+
+    .quick-buttons button:hover {
+      background: #e0e7ff;
+    }
+
+    .selected-date {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .selected-date strong {
+      font-size: 22px;
+    }
+
+    .status {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+    }
+
+    .loading {
+      display: none;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid #e5e7eb;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .meal-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+
+    .meal-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 17px;
+    }
+
+    .meal-title h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .calorie {
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 11px 13px;
+      line-height: 1.5;
+    }
+
+    .menu-item::before {
+      content: &quot;🍚&quot;;
+      margin-right: 8px;
+    }
+
+    .nutrition {
+      margin-top: 18px;
+      padding-top: 17px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nutrition h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    .nutrition-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nutrition-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .nutrition-item strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 14px;
+    }
+
+    /* 추천 영역 */
+
+    .recommend-title {
+      margin-top: 0;
+      margin-bottom: 7px;
+    }
+
+    .recommend-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 0;
+      line-height: 1.6;
+    }
+
+    .goal-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .goal-btn {
+      padding: 13px 8px;
+      background: #f3f4f6;
+      color: #374151;
+      border: 2px solid transparent;
+    }
+
+    .goal-btn.active {
+      background: #eef2ff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .recommend-result {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .recommend-box {
+      border-radius: 15px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .recommend-box.good {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    .recommend-box.bad {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .recommend-box.info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .recommend-box h4 {
+      margin: 0 0 10px;
+    }
+
+    .recommend-box ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .recommend-box li {
+      margin: 7px 0;
+      line-height: 1.5;
+    }
+
+    .tag {
+      display: inline-block;
+      background: white;
+      padding: 5px 9px;
+      border-radius: 999px;
+      margin: 3px;
+      font-size: 13px;
+    }
+
+    .allergy {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 12px;
+      padding: 13px;
+      margin-top: 15px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .source {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 12px;
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+
+    .error {
+      color: var(--red);
+    }
+
+    @media (max-width: 650px) {
+      .date-section {
+        grid-template-columns: 1fr;
+      }
+
+      .date-section button {
+        height: 48px;
+      }
+
+      .goal-buttons {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nutrition-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      header {
+        padding-top: 32px;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;header&gt;
+  &lt;div class=&quot;container header-inner&quot;&gt;
+    &lt;div class=&quot;school-badge&quot;&gt;NEIS 급식정보&lt;/div&gt;
+    &lt;h1&gt;경안고등학교&lt;/h1&gt;
+    &lt;div class=&quot;subtitle&quot;&gt;
+      오늘 뭐 먹지? 원하는 날짜의 학교 급식을 확인하세요.
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+
+&lt;main&gt;
+  &lt;div class=&quot;container&quot;&gt;
+
+    &lt;!-- 날짜 선택 --&gt;
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;h2&gt;📅 급식 날짜 선택&lt;/h2&gt;
+
+      &lt;div class=&quot;date-section&quot;&gt;
+        &lt;input type=&quot;date&quot; id=&quot;dateInput&quot;&gt;
+        &lt;button id=&quot;searchBtn&quot;&gt;급식 조회&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;quick-buttons&quot;&gt;
+        &lt;button onclick=&quot;setDateAndSearch(0)&quot;&gt;오늘&lt;/button&gt;
+        &lt;button onclick=&quot;setDateAndSearch(-1)&quot;&gt;어제&lt;/button&gt;
+        &lt;button onclick=&quot;setDateAndSearch(1)&quot;&gt;내일&lt;/button&gt;
+        &lt;button onclick=&quot;setDateAndSearch(7)&quot;&gt;일주일 후&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;selected-date&quot;&gt;
+        &lt;strong id=&quot;selectedDateText&quot;&gt;날짜를 선택해주세요.&lt;/strong&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+
+    &lt;!-- 급식 정보 --&gt;
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;div id=&quot;loading&quot; class=&quot;status loading&quot;&gt;
+        &lt;div class=&quot;spinner&quot;&gt;&lt;/div&gt;
+        급식 정보를 불러오는 중입니다...
+      &lt;/div&gt;
+
+      &lt;div id=&quot;result&quot;&gt;
+        &lt;div class=&quot;status&quot;&gt;
+          날짜를 선택하면 급식 정보가 표시됩니다.
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+
+    &lt;!-- 목적별 추천 --&gt;
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;h2 class=&quot;recommend-title&quot;&gt;🥗 목적별 급식 추천&lt;/h2&gt;
+
+      &lt;p class=&quot;recommend-description&quot;&gt;
+        오늘 급식 메뉴를 바탕으로 자신의 목표에 맞게
+        어떤 음식을 우선해서 먹고, 어떤 음식은 조절하면 좋을지 확인해보세요.
+      &lt;/p&gt;
+
+      &lt;div class=&quot;goal-buttons&quot;&gt;
+        &lt;button class=&quot;goal-btn active&quot; data-goal=&quot;diet&quot;&gt;
+          🥗 다이어트
+        &lt;/button&gt;
+
+        &lt;button class=&quot;goal-btn&quot; data-goal=&quot;exercise&quot;&gt;
+          🏃 운동
+        &lt;/button&gt;
+
+        &lt;button class=&quot;goal-btn&quot; data-goal=&quot;muscle&quot;&gt;
+          💪 근육 증량
+        &lt;/button&gt;
+
+        &lt;button class=&quot;goal-btn&quot; data-goal=&quot;balance&quot;&gt;
+          ⚖️ 균형 식단
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div id=&quot;recommendResult&quot; class=&quot;recommend-result&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+
+
+    &lt;div class=&quot;source&quot;&gt;
+      데이터 출처: NEIS 교육정보 개방 포털&lt;br&gt;
+      본 서비스는 학교 급식 정보를 편리하게 확인하기 위한 참고용 서비스입니다.
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/main&gt;
+
+
+&lt;script&gt;
+  /*
+   * ==========================================
+   * 경안고등학교 NEIS 급식정보
+   * ==========================================
+   */
+
+  const API_URL =
+    &quot;https://open.neis.go.kr/hub/mealServiceDietInfo&quot;;
+
+  const OFFICE_CODE = &quot;J10&quot;;
+  const SCHOOL_CODE = &quot;7530143&quot;;
+
+  let currentMeals = [];
+  let selectedGoal = &quot;diet&quot;;
+
+
+  // -----------------------------
+  // 초기화
+  // -----------------------------
+
+  document.addEventListener(&quot;DOMContentLoaded&quot;, () =&gt; {
+
+    const today = new Date();
+
+    document.getElementById(&quot;dateInput&quot;).value =
+      formatDateForInput(today);
+
+    updateSelectedDate(today);
+
+    document.getElementById(&quot;searchBtn&quot;)
+      .addEventListener(&quot;click&quot;, loadMeals);
+
+    document.querySelectorAll(&quot;.goal-btn&quot;)
+      .forEach(button =&gt; {
+
+        button.addEventListener(&quot;click&quot;, () =&gt; {
+
+          document.querySelectorAll(&quot;.goal-btn&quot;)
+            .forEach(btn =&gt; btn.classList.remove(&quot;active&quot;));
+
+          button.classList.add(&quot;active&quot;);
+
+          selectedGoal = button.dataset.goal;
+
+          renderRecommendation();
+        });
+
+      });
+
+    loadMeals();
+  });
+
+
+  // -----------------------------
+  // 날짜 관련 함수
+  // -----------------------------
+
+  function formatDateForInput(date) {
+
+    const year = date.getFullYear();
+
+    const month =
+      String(date.getMonth() + 1).padStart(2, &quot;0&quot;);
+
+    const day =
+      String(date.getDate()).padStart(2, &quot;0&quot;);
+
+    return `${year}-${month}-${day}`;
+  }
+
+
+  function formatDateForAPI(dateString) {
+
+    return dateString.replaceAll(&quot;-&quot;, &quot;&quot;);
+  }
+
+
+  function formatKoreanDate(dateString) {
+
+    const date = new Date(dateString + &quot;T00:00:00&quot;);
+
+    const days = [
+      &quot;일&quot;,
+      &quot;월&quot;,
+      &quot;화&quot;,
+      &quot;수&quot;,
+      &quot;목&quot;,
+      &quot;금&quot;,
+      &quot;토&quot;
+    ];
+
+    return `${date.getFullYear()}년 ${
+      date.getMonth() + 1
+    }월 ${
+      date.getDate()
+    }일 (${
+      days[date.getDay()]
+    })`;
+  }
+
+
+  function updateSelectedDate(date) {
+
+    const value = formatDateForInput(date);
+
+    document.getElementById(&quot;selectedDateText&quot;)
+      .textContent = formatKoreanDate(value);
+  }
+
+
+  function setDateAndSearch(offset) {
+
+    const date = new Date();
+
+    date.setDate(date.getDate() + offset);
+
+    document.getElementById(&quot;dateInput&quot;).value =
+      formatDateForInput(date);
+
+    loadMeals();
+  }
+
+
+  // -----------------------------
+  // API 호출
+  // -----------------------------
+
+  async function loadMeals() {
+
+    const input =
+      document.getElementById(&quot;dateInput&quot;);
+
+    if (!input.value) {
+      alert(&quot;날짜를 선택해주세요.&quot;);
+      return;
+    }
+
+    const selectedDate = input.value;
+
+    const apiDate =
+      formatDateForAPI(selectedDate);
+
+    updateSelectedDate(new Date(selectedDate + &quot;T00:00:00&quot;));
+
+    showLoading(true);
+
+    document.getElementById(&quot;result&quot;).innerHTML = &quot;&quot;;
+
+    /*
+     * Type=xml을 사용하여 XML 응답을 받습니다.
+     *
+     * API Key는 사용하지 않습니다.
+     */
+    const url =
+      `${API_URL}?ATPT_OFCDC_SC_CODE=${OFFICE_CODE}` +
+      `&amp;SD_SCHUL_CODE=${SCHOOL_CODE}` +
+      `&amp;MLSV_YMD=${apiDate}` +
+      `&amp;Type=xml`;
+
+
+    try {
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(
+          `HTTP 오류: ${response.status}`
+        );
+      }
+
+      const xmlText = await response.text();
+
+      /*
+       * XML 파싱
+       */
+      const parser = new DOMParser();
+
+      const xml =
+        parser.parseFromString(
+          xmlText,
+          &quot;application/xml&quot;
+        );
+
+
+      // XML 파싱 오류 확인
+      const parserError =
+        xml.querySelector(&quot;parsererror&quot;);
+
+      if (parserError) {
+        throw new Error(&quot;XML 파싱에 실패했습니다.&quot;);
+      }
+
+
+      /*
+       * RESULT가 존재하면서 정상 응답이 아닌 경우
+       */
+      const resultCode =
+        getXMLValue(xml, &quot;CODE&quot;);
+
+      if (
+        resultCode &amp;&amp;
+        resultCode !== &quot;INFO-000&quot;
+      ) {
+        const message =
+          getXMLValue(xml, &quot;MESSAGE&quot;) ||
+          &quot;급식 정보를 가져오지 못했습니다.&quot;;
+
+        throw new Error(message);
+      }
+
+
+      /*
+       * row 요소 가져오기
+       */
+      const rows =
+        [...xml.querySelectorAll(&quot;row&quot;)];
+
+      if (rows.length === 0) {
+
+        currentMeals = [];
+
+        renderNoMeal();
+
+        renderRecommendation();
+
+        return;
+      }
+
+
+      currentMeals =
+        rows.map(row =&gt; parseMealRow(row));
+
+
+      renderMeals();
+
+      renderRecommendation();
+
+    } catch (error) {
+
+      console.error(error);
+
+      currentMeals = [];
+
+      document.getElementById(&quot;result&quot;).innerHTML = `
+        &lt;div class=&quot;status error&quot;&gt;
+          &lt;h3&gt;급식 정보를 불러오지 못했습니다.&lt;/h3&gt;
+          &lt;p&gt;${escapeHTML(error.message)}&lt;/p&gt;
+          &lt;p&gt;
+            인터넷 연결 또는 NEIS API의 응답 상태를 확인해주세요.
+          &lt;/p&gt;
+        &lt;/div&gt;
+      `;
+
+      document.getElementById(&quot;recommendResult&quot;)
+        .style.display = &quot;none&quot;;
+
+    } finally {
+
+      showLoading(false);
+    }
+  }
+
+
+  // -----------------------------
+  // XML 데이터 읽기
+  // -----------------------------
+
+  function getXMLValue(parent, tagName) {
+
+    const element =
+      parent.querySelector(tagName);
+
+    return element
+      ? element.textContent.trim()
+      : &quot;&quot;;
+  }
+
+
+  function parseMealRow(row) {
+
+    return {
+
+      mealType:
+        getXMLValue(row, &quot;MMEAL_SC_NM&quot;),
+
+      mealCode:
+        getXMLValue(row, &quot;MMEAL_SC_CODE&quot;),
+
+      date:
+        getXMLValue(row, &quot;MLSV_YMD&quot;),
+
+      menu:
+        getXMLValue(row, &quot;DDISH_NM&quot;),
+
+      calories:
+        getXMLValue(row, &quot;CAL_INFO&quot;),
+
+      nutrition:
+        getXMLValue(row, &quot;NTR_INFO&quot;),
+
+      allergy:
+        getXMLValue(row, &quot;DDISH_NM&quot;)
+
+    };
+  }
+
+
+  // -----------------------------
+  // 급식 출력
+  // -----------------------------
+
+  function renderMeals() {
+
+    const result =
+      document.getElementById(&quot;result&quot;);
+
+    if (!currentMeals.length) {
+      renderNoMeal();
+      return;
+    }
+
+
+    result.innerHTML =
+      currentMeals.map(meal =&gt; {
+
+        const menuItems =
+          parseMenu(meal.menu);
+
+
+        const nutrition =
+          parseNutrition(meal.nutrition);
+
+
+        return `
+          &lt;article class=&quot;meal-card&quot;&gt;
+
+            &lt;div class=&quot;meal-title&quot;&gt;
+              &lt;h3&gt;${getMealEmoji(meal.mealType)}
+                ${escapeHTML(meal.mealType)}
+              &lt;/h3&gt;
+
+              ${
+                meal.calories
+                ? `&lt;span class=&quot;calorie&quot;&gt;
+                    🔥 ${escapeHTML(meal.calories)}
+                   &lt;/span&gt;`
+                : &quot;&quot;
+              }
+            &lt;/div&gt;
+
+
+            &lt;div class=&quot;menu-list&quot;&gt;
+
+              ${
+                menuItems.map(item =&gt; `
+                  &lt;div class=&quot;menu-item&quot;&gt;
+                    ${escapeHTML(item.name)}
+
+                    ${
+                      item.allergy
+                      ? `&lt;small style=&quot;
+                          color:#9ca3af;
+                          margin-left:5px;
+                        &quot;&gt;
+                          알레르기 ${escapeHTML(item.allergy)}
+                         &lt;/small&gt;`
+                      : &quot;&quot;
+                    }
+                  &lt;/div&gt;
+                `).join(&quot;&quot;)
+              }
+
+            &lt;/div&gt;
+
+
+            ${
+              Object.keys(nutrition).length
+              ? `
+                &lt;div class=&quot;nutrition&quot;&gt;
+
+                  &lt;h4&gt;📊 영양정보&lt;/h4&gt;
+
+                  &lt;div class=&quot;nutrition-grid&quot;&gt;
+
+                    ${
+                      Object.entries(nutrition)
+                        .map(([name, value]) =&gt; `
+                          &lt;div class=&quot;nutrition-item&quot;&gt;
+                            ${escapeHTML(name)}
+                            &lt;strong&gt;
+                              ${escapeHTML(value)}
+                            &lt;/strong&gt;
+                          &lt;/div&gt;
+                        `).join(&quot;&quot;)
+                    }
+
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              `
+              : &quot;&quot;
+            }
+
+
+            ${
+              meal.menu.match(/[0-9]+(\.[0-9]+)+/)
+              ? `
+                &lt;div class=&quot;allergy&quot;&gt;
+                  ⚠️ 메뉴명 뒤의 숫자는 NEIS에서 제공하는
+                  알레르기 유발식품 번호입니다.
+                  개인 알레르기가 있는 경우 반드시 학교의
+                  안내를 함께 확인하세요.
+                &lt;/div&gt;
+              `
+              : &quot;&quot;
+            }
+
+          &lt;/article&gt;
+        `;
+
+      }).join(&quot;&quot;);
+  }
+
+
+  function renderNoMeal() {
+
+    document.getElementById(&quot;result&quot;).innerHTML = `
+      &lt;div class=&quot;status&quot;&gt;
+        &lt;div style=&quot;font-size:42px;&quot;&gt;🍽️&lt;/div&gt;
+        &lt;h3&gt;급식 정보가 없습니다.&lt;/h3&gt;
+        &lt;p&gt;
+          선택한 날짜에는 등록된 급식 정보가 없거나
+          급식이 없는 날일 수 있습니다.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    `;
+  }
+
+
+  function parseMenu(rawMenu) {
+
+    if (!rawMenu) return [];
+
+
+    /*
+     * NEIS의 DDISH_NM은 일반적으로
+     *
+     * 음식명1.5.6.&lt;br/&gt;
+     * 음식명2.5.&lt;br/&gt;
+     * 음식명
+     *
+     * 형태로 제공됩니다.
+     */
+
+    return rawMenu
+      .replace(/&lt;br\s*\/?&gt;/gi, &quot;\n&quot;)
+      .split(&quot;\n&quot;)
+      .map(item =&gt; item.trim())
+      .filter(Boolean)
+      .map(item =&gt; {
+
+        /*
+         * 마지막에 붙은 알레르기 번호 추출
+         *
+         * 예:
+         * 돈까스1.5.6.10.
+         */
+        const match =
+          item.match(/([0-9]+(?:\.[0-9]+)+)\.?$/);
+
+        let allergy = &quot;&quot;;
+
+        if (match) {
+          allergy = match[1];
+
+          item =
+            item.slice(0, match.index).trim();
+        }
+
+        return {
+          name: item,
+          allergy
+        };
+
+      });
+  }
+
+
+  function parseNutrition(raw) {
+
+    if (!raw) return {};
+
+    const result = {};
+
+    /*
+     * 예:
+     * 탄수화물(g) : 100.4
+     * 단백질(g) : 48.5
+     * 지방(g) : 11.6
+     */
+
+    raw
+      .replace(/&lt;br\s*\/?&gt;/gi, &quot;\n&quot;)
+      .split(&quot;\n&quot;)
+      .forEach(item =&gt; {
+
+        const parts =
+          item.split(&quot;:&quot;);
+
+        if (parts.length &gt;= 2) {
+
+          const name =
+            parts[0].trim();
+
+          const value =
+            parts.slice(1)
+              .join(&quot;:&quot;)
+              .trim();
+
+          if (name &amp;&amp; value) {
+            result[name] = value;
+          }
+        }
+
+      });
+
+    return result;
+  }
+
+
+  function getMealEmoji(type) {
+
+    if (type.includes(&quot;조식&quot;)) return &quot;🌅&quot;;
+    if (type.includes(&quot;중식&quot;)) return &quot;🍱&quot;;
+    if (type.includes(&quot;석식&quot;)) return &quot;🌙&quot;;
+
+    return &quot;🍽️&quot;;
+  }
+
+
+  // -----------------------------
+  // 목적별 음식 추천
+  // -----------------------------
+
+  function renderRecommendation() {
+
+    const container =
+      document.getElementById(&quot;recommendResult&quot;);
+
+    if (!currentMeals.length) {
+
+      container.style.display = &quot;none&quot;;
+
+      return;
+    }
+
+
+    const allMenus =
+      currentMeals
+        .flatMap(meal =&gt; parseMenu(meal.menu))
+        .map(item =&gt; item.name);
+
+
+    const recommendation =
+      makeRecommendation(
+        allMenus,
+        selectedGoal
+      );
+
+
+    container.style.display = &quot;block&quot;;
+
+
+    container.innerHTML = `
+
+      &lt;div class=&quot;recommend-box good&quot;&gt;
+
+        &lt;h4&gt;
+          ${recommendation.icon}
+          ${recommendation.title}
+        &lt;/h4&gt;
+
+        &lt;ul&gt;
+          ${
+            recommendation.good
+              .map(item =&gt; `&lt;li&gt;${item}&lt;/li&gt;`)
+              .join(&quot;&quot;)
+          }
+        &lt;/ul&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;recommend-box bad&quot;&gt;
+
+        &lt;h4&gt;⚠️ 조절하면 좋은 음식&lt;/h4&gt;
+
+        &lt;ul&gt;
+          ${
+            recommendation.bad
+              .map(item =&gt; `&lt;li&gt;${item}&lt;/li&gt;`)
+              .join(&quot;&quot;)
+          }
+        &lt;/ul&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;recommend-box info&quot;&gt;
+
+        &lt;h4&gt;💡 오늘의 식사 팁&lt;/h4&gt;
+
+        &lt;p style=&quot;
+          margin:0;
+          line-height:1.7;
+        &quot;&gt;
+          ${recommendation.tip}
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+    `;
+  }
+
+
+  function makeRecommendation(menus, goal) {
+
+    const text =
+      menus.join(&quot; &quot;).toLowerCase();
+
+
+    /*
+     * 음식 카테고리 판별
+     */
+
+    const proteinKeywords = [
+      &quot;닭&quot;,
+      &quot;치킨&quot;,
+      &quot;돼지&quot;,
+      &quot;돈까스&quot;,
+      &quot;제육&quot;,
+      &quot;불고기&quot;,
+      &quot;소고기&quot;,
+      &quot;쇠고기&quot;,
+      &quot;고기&quot;,
+      &quot;계란&quot;,
+      &quot;달걀&quot;,
+      &quot;두부&quot;,
+      &quot;콩&quot;,
+      &quot;생선&quot;,
+      &quot;고등어&quot;,
+      &quot;연어&quot;,
+      &quot;참치&quot;,
+      &quot;오징어&quot;,
+      &quot;새우&quot;,
+      &quot;멸치&quot;
+    ];
+
+
+    const vegetableKeywords = [
+      &quot;나물&quot;,
+      &quot;샐러드&quot;,
+      &quot;채소&quot;,
+      &quot;야채&quot;,
+      &quot;브로콜리&quot;,
+      &quot;시금치&quot;,
+      &quot;콩나물&quot;,
+      &quot;숙주&quot;,
+      &quot;오이&quot;,
+      &quot;상추&quot;,
+      &quot;배추&quot;,
+      &quot;김치&quot;,
+      &quot;무침&quot;
+    ];
+
+
+    const carbKeywords = [
+      &quot;밥&quot;,
+      &quot;쌀&quot;,
+      &quot;현미&quot;,
+      &quot;잡곡&quot;,
+      &quot;국수&quot;,
+      &quot;우동&quot;,
+      &quot;면&quot;,
+      &quot;파스타&quot;,
+      &quot;떡&quot;,
+      &quot;감자&quot;,
+      &quot;고구마&quot;
+    ];
+
+
+    const highFatKeywords = [
+      &quot;튀김&quot;,
+      &quot;돈까스&quot;,
+      &quot;치킨&quot;,
+      &quot;탕수육&quot;,
+      &quot;핫도그&quot;,
+      &quot;소시지&quot;,
+      &quot;베이컨&quot;,
+      &quot;크림&quot;,
+      &quot;마요&quot;,
+      &quot;치즈&quot;
+    ];
+
+
+    const sugaryKeywords = [
+      &quot;케이크&quot;,
+      &quot;쿠키&quot;,
+      &quot;초콜릿&quot;,
+      &quot;아이스크림&quot;,
+      &quot;빵&quot;,
+      &quot;과자&quot;,
+      &quot;주스&quot;,
+      &quot;음료&quot;,
+      &quot;사탕&quot;,
+      &quot;시럽&quot;,
+      &quot;잼&quot;
+    ];
+
+
+    const findFoods =
+      keywords =&gt;
+        menus.filter(menu =&gt;
+          keywords.some(keyword =&gt;
+            menu.includes(keyword)
+          )
+        );
+
+
+    const protein =
+      findFoods(proteinKeywords);
+
+    const vegetables =
+      findFoods(vegetableKeywords);
+
+    const carbs =
+      findFoods(carbKeywords);
+
+    const highFat =
+      findFoods(highFatKeywords);
+
+    const sugary =
+      findFoods(sugaryKeywords);
+
+
+    const list =
+      arr =&gt;
+        arr.length
+          ? arr.map(x =&gt; `&lt;span class=&quot;tag&quot;&gt;${escapeHTML(x)}&lt;/span&gt;`).join(&quot;&quot;)
+          : &quot;해당 메뉴가 특별히 감지되지 않았습니다.&quot;;
+
+
+    // 다이어트
+    if (goal === &quot;diet&quot;) {
+
+      return {
+
+        icon: &quot;🥗&quot;,
+
+        title: &quot;다이어트를 위한 오늘의 선택&quot;,
+
+        good: [
+          protein.length
+            ? `단백질 메뉴를 우선 선택하세요: ${list(protein)}`
+            : &quot;급식에 포함된 고기·생선·달걀·두부 등의 단백질 반찬을 우선 선택하세요.&quot;,
+
+          vegetables.length
+            ? `채소 반찬도 충분히 먹는 것이 좋습니다: ${list(vegetables)}`
+            : &quot;채소 반찬이 있다면 밥과 함께 충분히 섭취하세요.&quot;,
+
+          carbs.length
+            ? `밥이나 면류는 양을 적절하게 조절하세요: ${list(carbs)}`
+            : &quot;탄수화물 음식은 과식하지 않도록 양을 조절하세요.&quot;
+        ],
+
+        bad: [
+          highFat.length
+            ? `튀김이나 고지방 메뉴는 과식하지 않는 것이 좋습니다: ${list(highFat)}`
+            : &quot;튀김류나 기름진 반찬은 과도하게 먹지 않는 것을 권장합니다.&quot;,
+
+          sugary.length
+            ? `당류가 높은 후식·음료는 양을 조절하세요: ${list(sugary)}`
+            : &quot;단 음료나 디저트는 과도하게 섭취하지 않는 것이 좋습니다.&quot;
+        ],
+
+        tip:
+          &quot;다이어트라고 해서 급식을 굶거나 특정 음식을 완전히 금지할 필요는 없습니다. 채소와 단백질을 충분히 먹고 밥·튀김·디저트의 양을 조절하는 방식이 현실적입니다.&quot;
+      };
+    }
+
+
+    // 운동
+    if (goal === &quot;exercise&quot;) {
+
+      return {
+
+        icon: &quot;🏃&quot;,
+
+        title: &quot;운동을 위한 오늘의 선택&quot;,
+
+        good: [
+          protein.length
+            ? `운동 후 회복을 위해 단백질 메뉴를 챙기세요: ${list(protein)}`
+            : &quot;고기·생선·달걀·두부 등 단백질 반찬을 우선 챙기세요.&quot;,
+
+          carbs.length
+            ? `운동 전후에는 적절한 탄수화물도 필요합니다: ${list(carbs)}`
+            : &quot;밥·잡곡 등 탄수화물 음식을 적절하게 섭취하세요.&quot;,
+
+          &quot;물도 충분히 마시는 것이 좋습니다.&quot;
+        ],
+
+        bad: [
+          sugary.length
+            ? `단 음료와 디저트는 과도하게 섭취하지 마세요: ${list(sugary)}`
+            : &quot;단 음료나 디저트는 필요 이상으로 먹지 않는 것이 좋습니다.&quot;,
+
+          &quot;지나치게 기름진 메뉴만 많이 먹는 것은 운동 후 식사로 적절하지 않을 수 있습니다.&quot;
+        ],
+
+        tip:
+          &quot;운동을 한다면 탄수화물과 단백질을 모두 적절히 섭취하는 것이 좋습니다. 급식에서는 밥을 지나치게 줄이기보다 단백질 반찬과 채소를 함께 챙겨 드세요.&quot;
+      };
+    }
+
+
+    // 근육 증량
+    if (goal === &quot;muscle&quot;) {
+
+      return {
+
+        icon: &quot;💪&quot;,
+
+        title: &quot;근육 증량을 위한 오늘의 선택&quot;,
+
+        good: [
+          protein.length
+            ? `단백질 공급원이 있는 메뉴를 우선적으로 선택하세요: ${list(protein)}`
+            : &quot;고기·생선·달걀·두부·콩 등 단백질 반찬을 충분히 챙기세요.&quot;,
+
+          carbs.length
+            ? `훈련에 필요한 에너지를 위해 탄수화물도 적절히 섭취하세요: ${list(carbs)}`
+            : &quot;밥·잡곡 등의 탄수화물도 적절하게 섭취하세요.&quot;,
+
+          vegetables.length
+            ? `채소도 함께 섭취하세요: ${list(vegetables)}`
+            : &quot;채소 반찬을 함께 섭취하세요.&quot;
+        ],
+
+        bad: [
+          sugary.length
+            ? `단순당 위주의 간식은 주식 대신 과하게 먹지 마세요: ${list(sugary)}`
+            : &quot;단 음식만으로 칼로리를 채우는 것은 피하세요.&quot;,
+
+          &quot;근육 증량을 위해서라도 튀김이나 가공육만 집중적으로 먹는 것은 권장하지 않습니다.&quot;
+        ],
+
+        tip:
+          &quot;근육 증량은 단순히 많이 먹는 것보다 충분한 단백질, 적절한 총 에너지 섭취, 규칙적인 저항운동과 회복이 중요합니다. 학교 급식에서도 단백질·탄수화물·채소를 골고루 챙기는 것을 목표로 하세요.&quot;
+      };
+    }
+
+
+    // 균형
+    return {
+
+      icon: &quot;⚖️&quot;,
+
+      title: &quot;균형 잡힌 식사를 위한 오늘의 선택&quot;,
+
+      good: [
+        protein.length
+          ? `단백질 반찬을 챙겨 드세요: ${list(protein)}`
+          : &quot;고기·생선·달걀·두부 등의 단백질 반찬을 챙기세요.&quot;,
+
+        vegetables.length
+          ? `채소 반찬도 골고루 선택하세요: ${list(vegetables)}`
+          : &quot;가능하면 채소 반찬을 충분히 섭취하세요.&quot;,
+
+        carbs.length
+          ? `밥과 같은 주식도 적절한 양을 섭취하세요: ${list(carbs)}`
+          : &quot;주식과 반찬을 적절하게 조합하세요.&quot;
+      ],
+
+      bad: [
+        highFat.length
+          ? `기름진 메뉴는 적당량만 섭취하세요: ${list(highFat)}`
+          : &quot;지나치게 기름진 음식만 집중해서 먹지 마세요.&quot;,
+
+        sugary.length
+          ? `당류가 높은 후식은 적당량만 먹는 것이 좋습니다: ${list(sugary)}`
+          : &quot;단 음료나 디저트는 적당량 섭취하세요.&quot;
+      ],
+
+      tip:
+        &quot;한 끼 식사에서 특정 음식을 완전히 배제하기보다 밥·단백질 반찬·채소·국 등을 적절히 조합하는 것이 좋습니다.&quot;
+    };
+  }
+
+
+  // -----------------------------
+  // 유틸리티
+  // -----------------------------
+
+  function showLoading(show) {
+
+    document.getElementById(&quot;loading&quot;)
+      .style.display = show
+        ? &quot;block&quot;
+        : &quot;none&quot;;
+  }
+
+
+  function escapeHTML(value) {
+
+    return String(value)
+      .replaceAll(&quot;&amp;&quot;, &quot;&amp;amp;&quot;)
+      .replaceAll(&quot;&lt;&quot;, &quot;&amp;lt;&quot;)
+      .replaceAll(&quot;&gt;&quot;, &quot;&amp;gt;&quot;)
+      .replaceAll(&#x27;&quot;&#x27;, &quot;&amp;quot;&quot;)
+      .replaceAll(&quot;&#x27;&quot;, &quot;&amp;#039;&quot;);
+  }
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h1 id="3d633418-eb2d-8084-a931-cde2c4d4a2fd" class="" dir="auto">식단 평가 코드</h1><pre id="3d633418-eb2d-802a-a190-f7b309d33178" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+    &lt;title&gt;경안고등학교 급식정보&lt;/title&gt;
+
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                &quot;Segoe UI&quot;,
+                &quot;Noto Sans KR&quot;,
+                sans-serif;
+            background: #f5f7fb;
+            color: #20242b;
+        }
+
+        .container {
+            width: min(900px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 40px 0 60px;
+        }
+
+        header {
+            margin-bottom: 28px;
+        }
+
+        .school-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #e8f1ff;
+            color: #3975d3;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(28px, 5vw, 42px);
+            letter-spacing: -1.5px;
+        }
+
+        .subtitle {
+            color: #737b87;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .search-card {
+            background: white;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 8px 30px rgba(30, 50, 80, 0.07);
+            margin-bottom: 20px;
+        }
+
+        .date-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type=&quot;date&quot;] {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #dce1e8;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 16px;
+            background: #fff;
+            color: #20242b;
+            outline: none;
+        }
+
+        input[type=&quot;date&quot;]:focus {
+            border-color: #4b86e8;
+            box-shadow: 0 0 0 3px rgba(75, 134, 232, 0.12);
+        }
+
+        button {
+            border: 0;
+            border-radius: 12px;
+            padding: 0 22px;
+            background: #3975d3;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2d63b9;
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .quick-buttons button {
+            background: #f0f3f7;
+            color: #59616d;
+            padding: 9px 13px;
+            font-size: 13px;
+        }
+
+        .quick-buttons button:hover {
+            background: #e5e9ef;
+            transform: none;
+        }
+
+        #status {
+            display: none;
+            margin: 18px 0;
+            padding: 15px;
+            border-radius: 12px;
+            background: #fff4d8;
+            color: #8a6617;
+            font-size: 14px;
+        }
+
+        .meal-section {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-top: 18px;
+            box-shadow: 0 8px 30px rgba(30, 50, 80, 0.07);
+        }
+
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .meal-title {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .meal-date {
+            color: #858d98;
+            font-size: 14px;
+        }
+
+        .menu-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 13px 15px;
+            background: #f7f9fc;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        .menu-number {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #e7eefb;
+            color: #3975d3;
+            font-size: 12px;
+            font-weight: 800;
+            margin-right: 11px;
+            flex-shrink: 0;
+        }
+
+        .allergy {
+            margin-left: 8px;
+            color: #d55a5a;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .nutrition {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #edf0f4;
+        }
+
+        .nutrition-title {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nutrition-item {
+            background: #f7f9fc;
+            padding: 12px 8px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .nutrition-item strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .nutrition-item span {
+            color: #858d98;
+            font-size: 11px;
+        }
+
+        .evaluation {
+            margin-top: 18px;
+            border-radius: 16px;
+            padding: 18px;
+            background: linear-gradient(135deg, #eef6ff, #f7f1ff);
+        }
+
+        .evaluation-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 28px;
+            font-weight: 900;
+            color: #3975d3;
+            margin-bottom: 6px;
+        }
+
+        .evaluation-message {
+            line-height: 1.7;
+            font-size: 14px;
+            color: #4e5661;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 15px;
+            color: #858d98;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            color: #9aa1ab;
+            font-size: 12px;
+            margin-top: 30px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 20px, 900px);
+                padding-top: 25px;
+            }
+
+            .search-card,
+            .meal-section {
+                border-radius: 16px;
+                padding: 18px;
+            }
+
+            .date-row {
+                flex-direction: column;
+            }
+
+            .date-row button {
+                height: 48px;
+            }
+
+            .nutrition-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .meal-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;div class=&quot;container&quot;&gt;
+
+    &lt;header&gt;
+        &lt;div class=&quot;school-badge&quot;&gt;NEIS 급식정보&lt;/div&gt;
+        &lt;h1&gt;경안고등학교&lt;/h1&gt;
+        &lt;div class=&quot;subtitle&quot;&gt;
+            원하는 날짜를 선택하면 해당 날짜의 급식과 간단한 식단 평가를 확인할 수 있어요.
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;section class=&quot;search-card&quot;&gt;
+
+        &lt;div class=&quot;date-row&quot;&gt;
+            &lt;input type=&quot;date&quot; id=&quot;dateInput&quot;&gt;
+            &lt;button id=&quot;searchButton&quot;&gt;급식 조회&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;quick-buttons&quot;&gt;
+            &lt;button onclick=&quot;setDate(0)&quot;&gt;오늘&lt;/button&gt;
+            &lt;button onclick=&quot;setDate(-1)&quot;&gt;어제&lt;/button&gt;
+            &lt;button onclick=&quot;setDate(1)&quot;&gt;내일&lt;/button&gt;
+        &lt;/div&gt;
+
+    &lt;/section&gt;
+
+    &lt;div id=&quot;status&quot;&gt;&lt;/div&gt;
+
+    &lt;main id=&quot;mealContainer&quot;&gt;
+
+        &lt;div class=&quot;empty&quot;&gt;
+            &lt;div class=&quot;empty-icon&quot;&gt;🍚&lt;/div&gt;
+            날짜를 선택하고 급식을 조회해 주세요.
+        &lt;/div&gt;
+
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        급식 데이터는 교육부·시도교육청 NEIS 급식식단정보 API를 이용합니다.&lt;br&gt;
+        메뉴에 표시된 숫자는 알레르기 유발 식품 번호입니다.
+    &lt;/footer&gt;
+
+&lt;/div&gt;
+
+
+&lt;script&gt;
+    /*
+     * ==========================================
+     * 경안고등학교 NEIS 정보
+     * ==========================================
+     */
+
+    const API_URL =
+        &quot;https://open.neis.go.kr/hub/mealServiceDietInfo&quot;;
+
+    const OFFICE_CODE = &quot;J10&quot;;
+    const SCHOOL_CODE = &quot;7530143&quot;;
+
+
+    /*
+     * ==========================================
+     * DOM
+     * ==========================================
+     */
+
+    const dateInput = document.getElementById(&quot;dateInput&quot;);
+    const searchButton = document.getElementById(&quot;searchButton&quot;);
+    const mealContainer = document.getElementById(&quot;mealContainer&quot;);
+    const statusBox = document.getElementById(&quot;status&quot;);
+
+
+    /*
+     * ==========================================
+     * 초기 날짜
+     * ==========================================
+     */
+
+    const today = new Date();
+
+    dateInput.value = formatDateInput(today);
+
+
+    /*
+     * ==========================================
+     * 날짜 관련 함수
+     * ==========================================
+     */
+
+    function formatDateInput(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, &quot;0&quot;);
+        const day = String(date.getDate()).padStart(2, &quot;0&quot;);
+
+        return `${year}-${month}-${day}`;
+    }
+
+
+    function formatApiDate(dateString) {
+        return dateString.replaceAll(&quot;-&quot;, &quot;&quot;);
+    }
+
+
+    function formatKoreanDate(dateString) {
+
+        const date = new Date(dateString + &quot;T00:00:00&quot;);
+
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+
+        const weekday =
+            [&quot;일&quot;, &quot;월&quot;, &quot;화&quot;, &quot;수&quot;, &quot;목&quot;, &quot;금&quot;, &quot;토&quot;][date.getDay()];
+
+        return `${year}년 ${month}월 ${day}일 (${weekday})`;
+    }
+
+
+    function setDate(offset) {
+
+        const date = new Date();
+
+        date.setDate(date.getDate() + offset);
+
+        dateInput.value = formatDateInput(date);
+
+        loadMeal();
+    }
+
+
+    /*
+     * ==========================================
+     * API 호출
+     * ==========================================
+     */
+
+    async function loadMeal() {
+
+        const selectedDate = dateInput.value;
+
+        if (!selectedDate) {
+            showStatus(&quot;날짜를 선택해 주세요.&quot;, true);
+            return;
+        }
+
+        const apiDate = formatApiDate(selectedDate);
+
+        /*
+         * KEY 없이 사용자가 제공한 API 형태를 그대로 사용합니다.
+         *
+         * Type=xml
+         * pIndex=1
+         * pSize=100
+         */
+
+        const url =
+            `${API_URL}` +
+            `?Type=xml` +
+            `&amp;pIndex=1` +
+            `&amp;pSize=100` +
+            `&amp;ATPT_OFCDC_SC_CODE=${OFFICE_CODE}` +
+            `&amp;SD_SCHUL_CODE=${SCHOOL_CODE}` +
+            `&amp;MLSV_YMD=${apiDate}`;
+
+
+        setLoading(true);
+
+        try {
+
+            showStatus(&quot;급식 정보를 불러오는 중입니다...&quot;, false);
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error(
+                    `API 요청 실패 (${response.status})`
+                );
+            }
+
+            const xmlText = await response.text();
+
+            /*
+             * XML 파싱
+             */
+
+            const parser = new DOMParser();
+
+            const xml = parser.parseFromString(
+                xmlText,
+                &quot;application/xml&quot;
+            );
+
+
+            /*
+             * XML 파싱 오류 확인
+             */
+
+            const parseError =
+                xml.querySelector(&quot;parsererror&quot;);
+
+            if (parseError) {
+                throw new Error(&quot;XML 데이터를 파싱할 수 없습니다.&quot;);
+            }
+
+
+            /*
+             * NEIS 오류 메시지 확인
+             */
+
+            const resultCode =
+                getXmlText(xml, &quot;CODE&quot;);
+
+            const resultMessage =
+                getXmlText(xml, &quot;MESSAGE&quot;);
+
+
+            if (resultCode &amp;&amp; resultCode !== &quot;INFO-000&quot;) {
+
+                throw new Error(
+                    resultMessage || &quot;NEIS API 오류가 발생했습니다.&quot;
+                );
+            }
+
+
+            /*
+             * row 가져오기
+             */
+
+            const rows = [
+                ...xml.querySelectorAll(&quot;row&quot;)
+            ];
+
+
+            if (rows.length === 0) {
+
+                mealContainer.innerHTML = `
+                    &lt;div class=&quot;empty&quot;&gt;
+                        &lt;div class=&quot;empty-icon&quot;&gt;🍽️&lt;/div&gt;
+                        &lt;strong&gt;${formatKoreanDate(selectedDate)}&lt;/strong&gt;&lt;br&gt;&lt;br&gt;
+                        해당 날짜에는 등록된 급식 정보가 없습니다.
+                    &lt;/div&gt;
+                `;
+
+                showStatus(&quot;&quot;, false);
+                statusBox.style.display = &quot;none&quot;;
+
+                return;
+            }
+
+
+            /*
+             * 화면 출력
+             */
+
+            renderMeals(rows, selectedDate);
+
+            statusBox.style.display = &quot;none&quot;;
+
+        } catch (error) {
+
+            console.error(error);
+
+            mealContainer.innerHTML = `
+                &lt;div class=&quot;empty&quot;&gt;
+                    &lt;div class=&quot;empty-icon&quot;&gt;⚠️&lt;/div&gt;
+                    &lt;strong&gt;급식 정보를 불러오지 못했습니다.&lt;/strong&gt;
+                    &lt;br&gt;&lt;br&gt;
+                    ${escapeHtml(error.message)}
+                    &lt;br&gt;&lt;br&gt;
+                    인터넷 연결 또는 API 접근 상태를 확인해 주세요.
+                &lt;/div&gt;
+            `;
+
+            showStatus(
+                &quot;급식 정보를 불러오는 중 문제가 발생했습니다.&quot;,
+                true
+            );
+
+        } finally {
+
+            setLoading(false);
+        }
+    }
+
+
+    /*
+     * ==========================================
+     * XML 텍스트 가져오기
+     * ==========================================
+     */
+
+    function getXmlText(parent, tagName) {
+
+        const element =
+            parent.querySelector(tagName);
+
+        return element
+            ? element.textContent.trim()
+            : &quot;&quot;;
+    }
+
+
+    /*
+     * ==========================================
+     * 급식 렌더링
+     * ==========================================
+     */
+
+    function renderMeals(rows, selectedDate) {
+
+        mealContainer.innerHTML = &quot;&quot;;
+
+        rows.forEach(row =&gt; {
+
+            const mealName =
+                getXmlText(row, &quot;MMEAL_SC_NM&quot;) || &quot;급식&quot;;
+
+            const dishText =
+                getXmlText(row, &quot;DDISH_NM&quot;);
+
+            const calories =
+                getXmlText(row, &quot;CAL_INFO&quot;);
+
+            const nutrition =
+                getXmlText(row, &quot;NTR_INFO&quot;);
+
+
+            /*
+             * &lt;br/&gt; 기준으로 메뉴 분리
+             */
+
+            const menus =
+                parseMenus(dishText);
+
+
+            /*
+             * 영양정보 파싱
+             */
+
+            const nutritionData =
+                parseNutrition(nutrition);
+
+
+            /*
+             * 식단 평가
+             */
+
+            const evaluation =
+                evaluateMeal(menus, calories, nutritionData);
+
+
+            const section =
+                document.createElement(&quot;section&quot;);
+
+            section.className = &quot;meal-section&quot;;
+
+
+            section.innerHTML = `
+                &lt;div class=&quot;meal-header&quot;&gt;
+                    &lt;div&gt;
+                        &lt;h2 class=&quot;meal-title&quot;&gt;
+                            ${escapeHtml(mealName)}
+                        &lt;/h2&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class=&quot;meal-date&quot;&gt;
+                        ${formatKoreanDate(selectedDate)}
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;ul class=&quot;menu-list&quot;&gt;
+                    ${
+                        menus.length
+                        ? menus.map((menu, index) =&gt; `
+                            &lt;li class=&quot;menu-item&quot;&gt;
+
+                                &lt;span class=&quot;menu-number&quot;&gt;
+                                    ${index + 1}
+                                &lt;/span&gt;
+
+                                &lt;span&gt;
+                                    ${escapeHtml(menu.name)}
+
+                                    ${
+                                        menu.allergies.length
+                                        ? `
+                                            &lt;span class=&quot;allergy&quot;&gt;
+                                                알레르기 ${menu.allergies.join(&quot;, &quot;)}
+                                            &lt;/span&gt;
+                                        `
+                                        : &quot;&quot;
+                                    }
+                                &lt;/span&gt;
+
+                            &lt;/li&gt;
+                        `).join(&quot;&quot;)
+                        : `
+                            &lt;li class=&quot;menu-item&quot;&gt;
+                                메뉴 정보가 없습니다.
+                            &lt;/li&gt;
+                        `
+                    }
+                &lt;/ul&gt;
+
+                ${
+                    calories || Object.keys(nutritionData).length
+                    ? `
+                        &lt;div class=&quot;nutrition&quot;&gt;
+
+                            &lt;div class=&quot;nutrition-title&quot;&gt;
+                                영양 정보
+                            &lt;/div&gt;
+
+                            &lt;div class=&quot;nutrition-grid&quot;&gt;
+
+                                ${
+                                    calories
+                                    ? `
+                                        &lt;div class=&quot;nutrition-item&quot;&gt;
+                                            &lt;strong&gt;
+                                                ${escapeHtml(calories)}
+                                            &lt;/strong&gt;
+                                            &lt;span&gt;열량&lt;/span&gt;
+                                        &lt;/div&gt;
+                                    `
+                                    : &quot;&quot;
+                                }
+
+                                ${nutritionItem(
+                                    nutritionData[&quot;탄수화물&quot;],
+                                    &quot;탄수화물&quot;
+                                )}
+
+                                ${nutritionItem(
+                                    nutritionData[&quot;단백질&quot;],
+                                    &quot;단백질&quot;
+                                )}
+
+                                ${nutritionItem(
+                                    nutritionData[&quot;지방&quot;],
+                                    &quot;지방&quot;
+                                )}
+
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    `
+                    : &quot;&quot;
+                }
+
+                &lt;div class=&quot;evaluation&quot;&gt;
+
+                    &lt;div class=&quot;evaluation-title&quot;&gt;
+                        🤖 오늘의 급식 평가
+                    &lt;/div&gt;
+
+                    &lt;div class=&quot;score&quot;&gt;
+                        ${evaluation.score}점
+                    &lt;/div&gt;
+
+                    &lt;div class=&quot;evaluation-message&quot;&gt;
+                        ${evaluation.message}
+                    &lt;/div&gt;
+
+                &lt;/div&gt;
+            `;
+
+
+            mealContainer.appendChild(section);
+
+        });
+    }
+
+
+    /*
+     * ==========================================
+     * 메뉴 파싱
+     * ==========================================
+     *
+     * NEIS 예:
+     *
+     * 현미찹쌀밥(친환경)5.
+     * 배추된장국5.6.
+     * 제육볶음5.6.10.
+     *
+     * 숫자는 알레르기 정보입니다.
+     */
+
+    function parseMenus(text) {
+
+        if (!text) {
+            return [];
+        }
+
+        const cleaned =
+            text
+                .replace(/&lt;br\s*\/?&gt;/gi, &quot;\n&quot;)
+                .replace(/&amp;lt;br\/&amp;gt;/gi, &quot;\n&quot;);
+
+        const lines =
+            cleaned
+                .split(/\r?\n/)
+                .map(line =&gt; line.trim())
+                .filter(Boolean);
+
+
+        return lines.map(line =&gt; {
+
+            /*
+             * 메뉴 뒤에 붙은 알레르기 번호 추출
+             *
+             * 예:
+             * 김치찌개5.6.9.
+             */
+
+            const allergyMatches =
+                line.match(/\d+(?:\.\d+)*\.?$/);
+
+            let allergies = [];
+            let name = line;
+
+            if (allergyMatches) {
+
+                const allergyString =
+                    allergyMatches[0];
+
+                allergies =
+                    allergyString
+                        .replace(/\.$/, &quot;&quot;)
+                        .split(&quot;.&quot;)
+                        .filter(Boolean);
+
+                name =
+                    line
+                        .slice(
+                            0,
+                            line.length -
+                            allergyString.length
+                        )
+                        .trim();
+            }
+
+            /*
+             * 혹시 숫자가 붙은 형태가 남아 있다면
+             * 일반적인 알레르기 표기 패턴을 한번 더 정리
+             */
+
+            name = name
+                .replace(/\s+/g, &quot; &quot;)
+                .trim();
+
+            return {
+                name,
+                allergies
+            };
+
+        });
+    }
+
+
+    /*
+     * ==========================================
+     * 영양정보 파싱
+     * ==========================================
+     *
+     * 예:
+     * 탄수화물(g) : 120.5
+     * 단백질(g) : 35.2
+     * 지방(g) : 28.1
+     */
+
+    function parseNutrition(text) {
+
+        const result = {};
+
+        if (!text) {
+            return result;
+        }
+
+        const lines =
+            text
+                .replace(/&lt;br\s*\/?&gt;/gi, &quot;\n&quot;)
+                .split(/\r?\n/)
+                .map(line =&gt; line.trim())
+                .filter(Boolean);
+
+
+        lines.forEach(line =&gt; {
+
+            const match =
+                line.match(
+                    /^([^:]+)\s*:\s*([0-9.]+)/
+                );
+
+            if (!match) {
+                return;
+            }
+
+            const key =
+                match[1]
+                    .replace(/\(.*?\)/g, &quot;&quot;)
+                    .trim();
+
+            const value =
+                match[2];
+
+            result[key] = value;
+        });
+
+
+        return result;
+    }
+
+
+    function nutritionItem(value, name) {
+
+        if (!value) {
+            return &quot;&quot;;
+        }
+
+        return `
+            &lt;div class=&quot;nutrition-item&quot;&gt;
+                &lt;strong&gt;${escapeHtml(value)}g&lt;/strong&gt;
+                &lt;span&gt;${name}&lt;/span&gt;
+            &lt;/div&gt;
+        `;
+    }
+
+
+    /*
+     * ==========================================
+     * 급식 평가 알고리즘
+     * ==========================================
+     *
+     * AI를 사용하는 것이 아니라
+     * 메뉴 이름을 분석해서 간단한 규칙 기반으로
+     * 급식을 평가합니다.
+     *
+     * 실제 서비스에서 API 키 없이도 동작합니다.
+     */
+
+    function evaluateMeal(menus, calories, nutrition) {
+
+        const names =
+            menus
+                .map(menu =&gt; menu.name)
+                .join(&quot; &quot;)
+                .toLowerCase();
+
+
+        let score = 85;
+
+        const comments = [];
+
+
+        /*
+         * 자극적인 음식
+         */
+
+        const spicyKeywords = [
+            &quot;매운&quot;,
+            &quot;불닭&quot;,
+            &quot;마라&quot;,
+            &quot;짬뽕&quot;,
+            &quot;고추&quot;,
+            &quot;김치&quot;,
+            &quot;찌개&quot;,
+            &quot;떡볶이&quot;,
+            &quot;제육&quot;,
+            &quot;닭갈비&quot;,
+            &quot;핫&quot;
+        ];
+
+        const spicyCount =
+            spicyKeywords.filter(
+                keyword =&gt; names.includes(keyword)
+            ).length;
+
+
+        if (spicyCount &gt;= 3) {
+
+            score -= 12;
+
+            comments.push(
+                &quot;매콤하거나 자극적인 메뉴가 여러 가지 있어요.&quot;
+            );
+
+        } else if (spicyCount &gt;= 1) {
+
+            score -= 4;
+
+            comments.push(
+                &quot;매콤한 메뉴가 포함되어 있어요.&quot;
+            );
+        }
+
+
+        /*
+         * 단 음식
+         */
+
+        const sweetKeywords = [
+            &quot;초콜릿&quot;,
+            &quot;초코&quot;,
+            &quot;사탕&quot;,
+            &quot;케이크&quot;,
+            &quot;쿠키&quot;,
+            &quot;아이스크림&quot;,
+            &quot;푸딩&quot;,
+            &quot;젤리&quot;,
+            &quot;시럽&quot;,
+            &quot;달콤&quot;,
+            &quot;과자&quot;,
+            &quot;음료&quot;,
+            &quot;주스&quot;
+        ];
+
+
+        const sweetCount =
+            sweetKeywords.filter(
+                keyword =&gt; names.includes(keyword)
+            ).length;
+
+
+        if (sweetCount &gt;= 2) {
+
+            score -= 8;
+
+            comments.push(
+                &quot;후식이나 음료 등 단맛이 있는 메뉴가 비교적 많아요.&quot;
+            );
+
+        } else if (sweetCount === 1) {
+
+            comments.push(
+                &quot;달콤한 후식 또는 음료가 포함되어 있어요.&quot;
+            );
+        }
+
+
+        /*
+         * 튀김 / 고지방 음식
+         */
+
+        const friedKeywords = [
+            &quot;튀김&quot;,
+            &quot;돈까스&quot;,
+            &quot;돈가스&quot;,
+            &quot;치킨&quot;,
+            &quot;탕수육&quot;,
+            &quot;까스&quot;,
+            &quot;핫도그&quot;,
+            &quot;감자튀김&quot;,
+            &quot;고로케&quot;
+        ];
+
+
+        const friedCount =
+            friedKeywords.filter(
+                keyword =&gt; names.includes(keyword)
+            ).length;
+
+
+        if (friedCount &gt;= 2) {
+
+            score -= 8;
+
+            comments.push(
+                &quot;튀김이나 기름진 메뉴가 여러 가지 있어요.&quot;
+            );
+
+        } else if (friedCount === 1) {
+
+            comments.push(
+                &quot;튀김류 메뉴가 하나 포함되어 있어요.&quot;
+            );
+        }
+
+
+        /*
+         * 채소
+         */
+
+        const vegetableKeywords = [
+            &quot;나물&quot;,
+            &quot;샐러드&quot;,
+            &quot;오이&quot;,
+            &quot;시금치&quot;,
+            &quot;상추&quot;,
+            &quot;부추&quot;,
+            &quot;브로콜리&quot;,
+            &quot;양배추&quot;,
+            &quot;콩나물&quot;,
+            &quot;무침&quot;,
+            &quot;채소&quot;,
+            &quot;야채&quot;
+        ];
+
+
+        const vegetableCount =
+            vegetableKeywords.filter(
+                keyword =&gt; names.includes(keyword)
+            ).length;
+
+
+        if (vegetableCount &gt;= 2) {
+
+            score += 6;
+
+            comments.push(
+                &quot;채소류 반찬이 다양해서 균형이 좋아 보여요.&quot;
+            );
+
+        } else if (vegetableCount === 1) {
+
+            score += 3;
+
+            comments.push(
+                &quot;채소류 반찬도 포함되어 있어요.&quot;
+            );
+
+        } else {
+
+            score -= 3;
+
+            comments.push(
+                &quot;채소류 메뉴가 조금 더 추가되면 좋겠어요.&quot;
+            );
+        }
+
+
+        /*
+         * 국 / 찌개가 너무 많은 경우
+         */
+
+        const soupKeywords = [
+            &quot;국&quot;,
+            &quot;찌개&quot;,
+            &quot;탕&quot;,
+            &quot;전골&quot;
+        ];
+
+        const soupCount =
+            soupKeywords.filter(
+                keyword =&gt; names.includes(keyword)
+            ).length;
+
+
+        if (soupCount &gt;= 2) {
+
+            score -= 3;
+
+            comments.push(
+                &quot;국물 메뉴가 여러 가지라 나트륨 섭취에는 주의하면 좋아요.&quot;
+            );
+        }
+
+
+        /*
+         * 단백질 메뉴 확인
+         */
+
+        const proteinKeywords = [
+            &quot;고기&quot;,
+            &quot;불고기&quot;,
+            &quot;제육&quot;,
+            &quot;닭&quot;,
+            &quot;돈까스&quot;,
+            &quot;돈가스&quot;,
+            &quot;생선&quot;,
+            &quot;고등어&quot;,
+            &quot;오징어&quot;,
+            &quot;두부&quot;,
+            &quot;계란&quot;,
+            &quot;달걀&quot;,
+            &quot;콩&quot;
+        ];
+
+
+        const proteinCount =
+            proteinKeywords.filter(
+                keyword =&gt; names.includes(keyword)
+            ).length;
+
+
+        if (proteinCount &gt; 0) {
+
+            comments.push(
+                &quot;육류·생선·콩류 등 단백질 식품이 포함되어 있어요.&quot;
+            );
+
+        } else {
+
+            score -= 4;
+
+            comments.push(
+                &quot;눈에 띄는 단백질 메뉴가 적은 편이에요.&quot;
+            );
+        }
+
+
+        /*
+         * 칼로리 기반 간단 평가
+         */
+
+        if (calories) {
+
+            const kcal =
+                parseFloat(
+                    calories.replace(/[^0-9.]/g, &quot;&quot;)
+                );
+
+            if (!isNaN(kcal)) {
+
+                if (kcal &gt; 1000) {
+
+                    score -= 5;
+
+                    comments.push(
+                        &quot;열량이 높은 편이므로 다른 식사와 함께 균형을 맞추면 좋아요.&quot;
+                    );
+
+                } else if (kcal &lt; 500) {
+
+                    comments.push(
+                        &quot;열량이 비교적 낮은 편이에요.&quot;
+                    );
+                }
+            }
+        }
+
+
+        /*
+         * 점수 범위 제한
+         */
+
+        score =
+            Math.max(
+                50,
+                Math.min(100, score)
+            );
+
+
+        /*
+         * 종합 코멘트
+         */
+
+        let summary;
+
+        if (score &gt;= 90) {
+
+            summary =
+                &quot;전체적으로 영양 구성이 꽤 균형 잡힌 급식이에요! 👍&quot;;
+
+        } else if (score &gt;= 80) {
+
+            summary =
+                &quot;전체적으로 무난하고 균형을 고려한 식단이에요. 🙂&quot;;
+
+        } else if (score &gt;= 70) {
+
+            summary =
+                &quot;괜찮은 식단이지만 자극적인 음식이나 기름진 음식은 조금 조절하면 좋겠어요.&quot;;
+
+        } else {
+
+            summary =
+                &quot;맛있는 메뉴가 많지만 자극적이거나 기름진 메뉴가 다소 많은 편이에요.&quot;;
+        }
+
+
+        return {
+            score,
+            message:
+                `${summary}&lt;br&gt;&lt;br&gt;` +
+                comments.join(&quot;&lt;br&gt;&quot;)
+        };
+    }
+
+
+    /*
+     * ==========================================
+     * 상태 메시지
+     * ==========================================
+     */
+
+    function showStatus(message, error) {
+
+        if (!message) {
+            statusBox.style.display = &quot;none&quot;;
+            return;
+        }
+
+        statusBox.style.display = &quot;block&quot;;
+        statusBox.textContent = message;
+
+        statusBox.style.background =
+            error ? &quot;#ffe8e8&quot; : &quot;#fff4d8&quot;;
+
+        statusBox.style.color =
+            error ? &quot;#a63d3d&quot; : &quot;#8a6617&quot;;
+    }
+
+
+    /*
+     * ==========================================
+     * 로딩
+     * ==========================================
+     */
+
+    function setLoading(isLoading) {
+
+        searchButton.disabled = isLoading;
+
+        searchButton.textContent =
+            isLoading
+            ? &quot;조회 중...&quot;
+            : &quot;급식 조회&quot;;
+    }
+
+
+    /*
+     * ==========================================
+     * XSS 방지
+     * ==========================================
+     */
+
+    function escapeHtml(value) {
+
+        return String(value)
+            .replaceAll(&quot;&amp;&quot;, &quot;&amp;amp;&quot;)
+            .replaceAll(&quot;&lt;&quot;, &quot;&amp;lt;&quot;)
+            .replaceAll(&quot;&gt;&quot;, &quot;&amp;gt;&quot;)
+            .replaceAll(&#x27;&quot;&#x27;, &quot;&amp;quot;&quot;)
+            .replaceAll(&quot;&#x27;&quot;, &quot;&amp;#039;&quot;);
+    }
+
+
+    /*
+     * ==========================================
+     * 이벤트
+     * ==========================================
+     */
+
+    searchButton.addEventListener(
+        &quot;click&quot;,
+        loadMeal
+    );
+
+
+    dateInput.addEventListener(
+        &quot;change&quot;,
+        loadMeal
+    );
+
+
+    /*
+     * 페이지에 들어오면 오늘 급식 자동 조회
+     */
+
+    loadMeal();
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><h1 id="3d633418-eb2d-8071-ab84-fde2b384c379" class="" dir="auto">식단 분류 코드</h1><pre id="3d633418-eb2d-8042-a3a0-cdae1de72fe4" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+
+  &lt;title&gt;경안고등학교 급식정보&lt;/title&gt;
+
+  &lt;style&gt;
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --text: #1f2937;
+      --sub-text: #6b7280;
+      --background: #f5f7fb;
+      --white: #ffffff;
+      --border: #e5e7eb;
+
+      --main: #ef4444;
+      --side: #10b981;
+      --soup: #3b82f6;
+      --dessert: #f59e0b;
+      --etc: #8b5cf6;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        &quot;Segoe UI&quot;,
+        &quot;Noto Sans KR&quot;,
+        sans-serif;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    .container {
+      width: min(100% - 32px, 1000px);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      padding: 50px 0 70px;
+    }
+
+    .header-inner {
+      text-align: center;
+    }
+
+    .school-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.18);
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 12px 0 0;
+      color: rgba(255,255,255,0.85);
+      font-size: 15px;
+    }
+
+    /* Search */
+    .search-card {
+      position: relative;
+      margin-top: -35px;
+      background: white;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .date-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .date-input {
+      flex: 1;
+      height: 52px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 0 16px;
+      font-size: 16px;
+      outline: none;
+      background: #fff;
+    }
+
+    .date-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+    }
+
+    .search-button {
+      height: 52px;
+      border: none;
+      border-radius: 13px;
+      padding: 0 25px;
+      background: var(--primary);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .search-button:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+
+    .quick-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 13px;
+      flex-wrap: wrap;
+    }
+
+    .quick-button {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--sub-text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .quick-button:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #c7d2fe;
+    }
+
+    /* Content */
+    main {
+      padding: 38px 0 70px;
+    }
+
+    .date-title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .date-title h2 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    .date-title p {
+      margin: 7px 0 0;
+      color: var(--sub-text);
+      font-size: 14px;
+    }
+
+    /* Meal */
+    .meal-section {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    }
+
+    .meal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .meal-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meal-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+
+    .meal-title h3 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .meal-calorie {
+      color: var(--sub-text);
+      font-size: 13px;
+    }
+
+    /* Menu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    }
+
+    .menu-emoji {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-size: 21px;
+      background: #f3f4f6;
+    }
+
+    .menu-info {
+      min-width: 0;
+    }
+
+    .menu-category {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: white;
+    }
+
+    .category-main {
+      background: var(--main);
+    }
+
+    .category-side {
+      background: var(--side);
+    }
+
+    .category-soup {
+      background: var(--soup);
+    }
+
+    .category-dessert {
+      background: var(--dessert);
+    }
+
+    .category-etc {
+      background: var(--etc);
+    }
+
+    .menu-name {
+      font-size: 15px;
+      font-weight: 600;
+      word-break: keep-all;
+    }
+
+    /* Nutrition */
+    .nutrition {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nutrition-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .nutrition-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .nutrition-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .nutrition-item span {
+      display: block;
+      color: var(--sub-text);
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .nutrition-item strong {
+      font-size: 13px;
+    }
+
+    /* States */
+    .loading,
+    .error,
+    .empty {
+      text-align: center;
+      padding: 65px 20px;
+      background: white;
+      border-radius: 20px;
+    }
+
+    .loading-icon {
+      font-size: 35px;
+      animation: rotate 1s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .error h3,
+    .empty h3 {
+      margin: 10px 0 5px;
+    }
+
+    .error p,
+    .empty p {
+      color: var(--sub-text);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 12px;
+      padding: 25px 0 40px;
+    }
+
+    /* Mobile */
+    @media (max-width: 650px) {
+      header {
+        padding: 38px 0 60px;
+      }
+
+      .container {
+        width: min(100% - 22px, 1000px);
+      }
+
+      .search-card {
+        padding: 17px;
+        border-radius: 18px;
+      }
+
+      .date-row {
+        flex-direction: column;
+      }
+
+      .search-button {
+        width: 100%;
+      }
+
+      .meal-section {
+        padding: 18px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nutrition-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .meal-header {
+        align-items: flex-start;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;div class=&quot;container header-inner&quot;&gt;
+      &lt;div class=&quot;school-badge&quot;&gt;🍱&lt;/div&gt;
+      &lt;h1&gt;경안고등학교 급식&lt;/h1&gt;
+      &lt;p&gt;원하는 날짜의 급식 메뉴를 확인하세요&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;section class=&quot;search-card&quot;&gt;
+      &lt;div class=&quot;date-row&quot;&gt;
+        &lt;input
+          type=&quot;date&quot;
+          id=&quot;dateInput&quot;
+          class=&quot;date-input&quot;
+        /&gt;
+
+        &lt;button
+          id=&quot;searchButton&quot;
+          class=&quot;search-button&quot;
+        &gt;
+          급식 조회
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;quick-buttons&quot;&gt;
+        &lt;button class=&quot;quick-button&quot; data-offset=&quot;-1&quot;&gt;
+          ← 어제
+        &lt;/button&gt;
+
+        &lt;button class=&quot;quick-button&quot; data-offset=&quot;0&quot;&gt;
+          오늘
+        &lt;/button&gt;
+
+        &lt;button class=&quot;quick-button&quot; data-offset=&quot;1&quot;&gt;
+          내일 →
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+
+  &lt;main&gt;
+    &lt;div class=&quot;container&quot;&gt;
+
+      &lt;div id=&quot;dateTitle&quot; class=&quot;date-title&quot;&gt;&lt;/div&gt;
+
+      &lt;div id=&quot;mealContainer&quot;&gt;&lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    경안고등학교 급식정보 · NEIS 교육정보 개방포털 API
+  &lt;/footer&gt;
+
+
+  &lt;script&gt;
+    /*
+     * ==========================================
+     * 경안고등학교 NEIS 급식 API
+     * ==========================================
+     */
+
+    const API_URL =
+      &quot;https://open.neis.go.kr/hub/mealServiceDietInfo&quot;;
+
+    const SCHOOL_CODE = &quot;7530143&quot;;
+    const OFFICE_CODE = &quot;J10&quot;;
+
+
+    /*
+     * DOM
+     */
+
+    const dateInput = document.getElementById(&quot;dateInput&quot;);
+    const searchButton = document.getElementById(&quot;searchButton&quot;);
+    const mealContainer = document.getElementById(&quot;mealContainer&quot;);
+    const dateTitle = document.getElementById(&quot;dateTitle&quot;);
+
+
+    /*
+     * 오늘 날짜
+     */
+
+    function getLocalDate() {
+      const now = new Date();
+
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, &quot;0&quot;);
+      const day = String(now.getDate()).padStart(2, &quot;0&quot;);
+
+      return `${year}-${month}-${day}`;
+    }
+
+
+    /*
+     * YYYY-MM-DD
+     * -&gt;
+     * YYYYMMDD
+     */
+
+    function formatApiDate(date) {
+      return date.replaceAll(&quot;-&quot;, &quot;&quot;);
+    }
+
+
+    /*
+     * 화면에 표시할 날짜
+     */
+
+    function formatKoreanDate(date) {
+      const d = new Date(date + &quot;T00:00:00&quot;);
+
+      const year = d.getFullYear();
+      const month = d.getMonth() + 1;
+      const day = d.getDate();
+
+      const weekdays = [
+        &quot;일&quot;,
+        &quot;월&quot;,
+        &quot;화&quot;,
+        &quot;수&quot;,
+        &quot;목&quot;,
+        &quot;금&quot;,
+        &quot;토&quot;
+      ];
+
+      const weekday = weekdays[d.getDay()];
+
+      return `${year}년 ${month}월 ${day}일 (${weekday})`;
+    }
+
+
+    /*
+     * 날짜 변경
+     */
+
+    function changeDate(offset) {
+      const current =
+        new Date(dateInput.value + &quot;T00:00:00&quot;);
+
+      current.setDate(current.getDate() + offset);
+
+      const year = current.getFullYear();
+      const month = String(
+        current.getMonth() + 1
+      ).padStart(2, &quot;0&quot;);
+
+      const day = String(
+        current.getDate()
+      ).padStart(2, &quot;0&quot;);
+
+      dateInput.value =
+        `${year}-${month}-${day}`;
+
+      getMeal();
+    }
+
+
+    /*
+     * HTML/XML 특수문자 처리
+     */
+
+    function escapeHtml(text) {
+      return text
+        .replaceAll(&quot;&amp;&quot;, &quot;&amp;amp;&quot;)
+        .replaceAll(&quot;&lt;&quot;, &quot;&amp;lt;&quot;)
+        .replaceAll(&quot;&gt;&quot;, &quot;&amp;gt;&quot;)
+        .replaceAll(&#x27;&quot;&#x27;, &quot;&amp;quot;&quot;)
+        .replaceAll(&quot;&#x27;&quot;, &quot;&amp;#039;&quot;);
+    }
+
+
+    /*
+     * 메뉴명에서 알레르기 번호 제거
+     *
+     * 예:
+     * 김치찌개(5.6.9)
+     * -&gt;
+     * 김치찌개
+     */
+
+    function cleanMenuName(menu) {
+      return menu
+        .replace(/\([0-9.,]+\)/g, &quot;&quot;)
+        .replace(/\s+/g, &quot; &quot;)
+        .trim();
+    }
+
+
+    /*
+     * 메뉴 분류
+     *
+     * NEIS API가 메뉴의 &quot;분류&quot;를
+     * 별도의 필드로 제공하는 것은 아니므로
+     * 메뉴 이름을 분석하여 분류합니다.
+     */
+
+    function classifyMenu(menu) {
+
+      const name = menu.toLowerCase();
+
+      // 디저트
+      const dessertKeywords = [
+        &quot;과일&quot;,
+        &quot;사과&quot;,
+        &quot;배&quot;,
+        &quot;귤&quot;,
+        &quot;오렌지&quot;,
+        &quot;딸기&quot;,
+        &quot;포도&quot;,
+        &quot;바나나&quot;,
+        &quot;수박&quot;,
+        &quot;참외&quot;,
+        &quot;키위&quot;,
+        &quot;복숭아&quot;,
+        &quot;요거트&quot;,
+        &quot;요구르트&quot;,
+        &quot;푸딩&quot;,
+        &quot;케이크&quot;,
+        &quot;쿠키&quot;,
+        &quot;빵&quot;,
+        &quot;떡&quot;,
+        &quot;아이스크림&quot;,
+        &quot;주스&quot;,
+        &quot;음료&quot;,
+        &quot;우유&quot;,
+        &quot;초콜릿&quot;,
+        &quot;후식&quot;
+      ];
+
+      if (
+        dessertKeywords.some(keyword =&gt;
+          name.includes(keyword)
+        )
+      ) {
+        return {
+          category: &quot;디저트&quot;,
+          className: &quot;category-dessert&quot;,
+          emoji: &quot;🍎&quot;
+        };
+      }
+
+
+      // 국 / 찌개 / 탕
+      const soupKeywords = [
+        &quot;국&quot;,
+        &quot;찌개&quot;,
+        &quot;탕&quot;,
+        &quot;전골&quot;,
+        &quot;된장국&quot;,
+        &quot;미역국&quot;,
+        &quot;콩나물국&quot;,
+        &quot;육개장&quot;,
+        &quot;곰탕&quot;,
+        &quot;순대국&quot;,
+        &quot;부대찌개&quot;
+      ];
+
+      if (
+        soupKeywords.some(keyword =&gt;
+          name.includes(keyword)
+        )
+      ) {
+        return {
+          category: &quot;국·찌개&quot;,
+          className: &quot;category-soup&quot;,
+          emoji: &quot;🍲&quot;
+        };
+      }
+
+
+      // 메인 요리
+      const mainKeywords = [
+        &quot;불고기&quot;,
+        &quot;제육&quot;,
+        &quot;닭갈비&quot;,
+        &quot;치킨&quot;,
+        &quot;돈까스&quot;,
+        &quot;돈가스&quot;,
+        &quot;까스&quot;,
+        &quot;스테이크&quot;,
+        &quot;찜&quot;,
+        &quot;갈비&quot;,
+        &quot;보쌈&quot;,
+        &quot;수육&quot;,
+        &quot;오리&quot;,
+        &quot;삼겹살&quot;,
+        &quot;고기&quot;,
+        &quot;생선&quot;,
+        &quot;구이&quot;,
+        &quot;볶음&quot;,
+        &quot;튀김&quot;,
+        &quot;함박&quot;,
+        &quot;떡갈비&quot;,
+        &quot;고등어&quot;,
+        &quot;오징어&quot;,
+        &quot;새우&quot;,
+        &quot;낙지&quot;,
+        &quot;코다리&quot;
+      ];
+
+      if (
+        mainKeywords.some(keyword =&gt;
+          name.includes(keyword)
+        )
+      ) {
+        return {
+          category: &quot;메인&quot;,
+          className: &quot;category-main&quot;,
+          emoji: &quot;🍖&quot;
+        };
+      }
+
+
+      // 밥 / 면 / 주식
+      const stapleKeywords = [
+        &quot;밥&quot;,
+        &quot;볶음밥&quot;,
+        &quot;비빔밥&quot;,
+        &quot;덮밥&quot;,
+        &quot;카레&quot;,
+        &quot;짜장&quot;,
+        &quot;국수&quot;,
+        &quot;우동&quot;,
+        &quot;라면&quot;,
+        &quot;파스타&quot;,
+        &quot;스파게티&quot;,
+        &quot;면&quot;
+      ];
+
+      if (
+        stapleKeywords.some(keyword =&gt;
+          name.includes(keyword)
+        )
+      ) {
+        return {
+          category: &quot;주식&quot;,
+          className: &quot;category-main&quot;,
+          emoji: &quot;🍚&quot;
+        };
+      }
+
+
+      // 김치
+      if (
+        name.includes(&quot;김치&quot;) ||
+        name.includes(&quot;깍두기&quot;) ||
+        name.includes(&quot;겉절이&quot;)
+      ) {
+        return {
+          category: &quot;김치&quot;,
+          className: &quot;category-side&quot;,
+          emoji: &quot;🥬&quot;
+        };
+      }
+
+
+      // 기본적으로 반찬
+      return {
+        category: &quot;반찬&quot;,
+        className: &quot;category-side&quot;,
+        emoji: &quot;🥗&quot;
+      };
+    }
+
+
+    /*
+     * 메뉴 문자열 파싱
+     *
+     * NEIS:
+     *
+     * 메뉴1&lt;br/&gt;
+     * 메뉴2&lt;br/&gt;
+     * 메뉴3
+     */
+
+    function parseMenuList(ddish) {
+
+      return ddish
+        .replaceAll(&quot;&lt;br/&gt;&quot;, &quot;\n&quot;)
+        .replaceAll(&quot;&lt;br&gt;&quot;, &quot;\n&quot;)
+        .replaceAll(&quot;&lt;br /&gt;&quot;, &quot;\n&quot;)
+        .split(&quot;\n&quot;)
+        .map(item =&gt; item.trim())
+        .filter(Boolean)
+        .map(item =&gt; ({
+          original: item,
+          name: cleanMenuName(item)
+        }));
+    }
+
+
+    /*
+     * 메뉴 카드 생성
+     */
+
+    function createMenuItem(menu) {
+
+      const info =
+        classifyMenu(menu.name);
+
+      return `
+        &lt;div class=&quot;menu-item&quot;&gt;
+
+          &lt;div class=&quot;menu-emoji&quot;&gt;
+            ${info.emoji}
+          &lt;/div&gt;
+
+          &lt;div class=&quot;menu-info&quot;&gt;
+
+            &lt;span class=&quot;menu-category ${info.className}&quot;&gt;
+              ${info.category}
+            &lt;/span&gt;
+
+            &lt;div class=&quot;menu-name&quot;&gt;
+              ${escapeHtml(menu.name)}
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+      `;
+    }
+
+
+    /*
+     * 영양정보 파싱
+     */
+
+    function parseNutrition(ntrInfo) {
+
+      if (!ntrInfo) {
+        return &quot;&quot;;
+      }
+
+      const result = {};
+
+      ntrInfo
+        .replaceAll(&quot;&lt;br/&gt;&quot;, &quot;\n&quot;)
+        .split(&quot;\n&quot;)
+        .forEach(line =&gt; {
+
+          const parts =
+            line.split(&quot;:&quot;);
+
+          if (parts.length &lt; 2) {
+            return;
+          }
+
+          const key =
+            parts[0].trim();
+
+          const value =
+            parts.slice(1)
+              .join(&quot;:&quot;)
+              .trim();
+
+          result[key] = value;
+        });
+
+
+      const targets = [
+        [&quot;탄수화물(g)&quot;, &quot;탄수화물&quot;],
+        [&quot;단백질(g)&quot;, &quot;단백질&quot;],
+        [&quot;지방(g)&quot;, &quot;지방&quot;],
+        [&quot;칼슘(mg)&quot;, &quot;칼슘&quot;]
+      ];
+
+
+      return `
+        &lt;div class=&quot;nutrition&quot;&gt;
+
+          &lt;div class=&quot;nutrition-title&quot;&gt;
+            영양정보
+          &lt;/div&gt;
+
+          &lt;div class=&quot;nutrition-grid&quot;&gt;
+
+            ${
+              targets.map(([key, label]) =&gt; {
+
+                const value =
+                  result[key] || &quot;-&quot;;
+
+                return `
+                  &lt;div class=&quot;nutrition-item&quot;&gt;
+                    &lt;span&gt;${label}&lt;/span&gt;
+                    &lt;strong&gt;${escapeHtml(value)}&lt;/strong&gt;
+                  &lt;/div&gt;
+                `;
+
+              }).join(&quot;&quot;)
+            }
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+      `;
+    }
+
+
+    /*
+     * 식사 하나 출력
+     */
+
+    function createMealSection(row) {
+
+      const menuList =
+        parseMenuList(row.DDISH_NM || &quot;&quot;);
+
+      const mealName =
+        row.MMEAL_SC_NM || &quot;급식&quot;;
+
+
+      let icon = &quot;🍽️&quot;;
+
+      if (mealName.includes(&quot;조식&quot;)) {
+        icon = &quot;🌅&quot;;
+      }
+
+      if (mealName.includes(&quot;중식&quot;)) {
+        icon = &quot;🍱&quot;;
+      }
+
+      if (mealName.includes(&quot;석식&quot;)) {
+        icon = &quot;🌙&quot;;
+      }
+
+
+      if (menuList.length === 0) {
+        return `
+          &lt;section class=&quot;meal-section&quot;&gt;
+
+            &lt;div class=&quot;meal-header&quot;&gt;
+
+              &lt;div class=&quot;meal-title&quot;&gt;
+                &lt;div class=&quot;meal-icon&quot;&gt;
+                  ${icon}
+                &lt;/div&gt;
+
+                &lt;h3&gt;${escapeHtml(mealName)}&lt;/h3&gt;
+              &lt;/div&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;empty&quot;&gt;
+              &lt;p&gt;등록된 메뉴가 없습니다.&lt;/p&gt;
+            &lt;/div&gt;
+
+          &lt;/section&gt;
+        `;
+      }
+
+
+      return `
+        &lt;section class=&quot;meal-section&quot;&gt;
+
+          &lt;div class=&quot;meal-header&quot;&gt;
+
+            &lt;div class=&quot;meal-title&quot;&gt;
+
+              &lt;div class=&quot;meal-icon&quot;&gt;
+                ${icon}
+              &lt;/div&gt;
+
+              &lt;h3&gt;
+                ${escapeHtml(mealName)}
+              &lt;/h3&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;meal-calorie&quot;&gt;
+              ${escapeHtml(row.CAL_INFO || &quot;&quot;)}
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+
+          &lt;div class=&quot;menu-grid&quot;&gt;
+
+            ${menuList
+              .map(createMenuItem)
+              .join(&quot;&quot;)}
+
+          &lt;/div&gt;
+
+
+          ${parseNutrition(row.NTR_INFO)}
+
+        &lt;/section&gt;
+      `;
+    }
+
+
+    /*
+     * 로딩 화면
+     */
+
+    function showLoading() {
+
+      mealContainer.innerHTML = `
+        &lt;div class=&quot;loading&quot;&gt;
+
+          &lt;div class=&quot;loading-icon&quot;&gt;
+            🍚
+          &lt;/div&gt;
+
+          &lt;h3&gt;급식 정보를 불러오는 중...&lt;/h3&gt;
+
+          &lt;p&gt;
+            NEIS에서 식단 정보를 가져오고 있습니다.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+      `;
+    }
+
+
+    /*
+     * 오류 화면
+     */
+
+    function showError(message) {
+
+      mealContainer.innerHTML = `
+        &lt;div class=&quot;error&quot;&gt;
+
+          &lt;div style=&quot;font-size:40px;&quot;&gt;
+            ⚠️
+          &lt;/div&gt;
+
+          &lt;h3&gt;급식 정보를 불러오지 못했습니다.&lt;/h3&gt;
+
+          &lt;p&gt;
+            ${escapeHtml(message)}
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+      `;
+    }
+
+
+    /*
+     * 데이터 없음
+     */
+
+    function showEmpty() {
+
+      mealContainer.innerHTML = `
+        &lt;div class=&quot;empty&quot;&gt;
+
+          &lt;div style=&quot;font-size:42px;&quot;&gt;
+            🍽️
+          &lt;/div&gt;
+
+          &lt;h3&gt;급식 정보가 없습니다.&lt;/h3&gt;
+
+          &lt;p&gt;
+            선택한 날짜에는 등록된 급식 정보가 없습니다.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+      `;
+    }
+
+
+    /*
+     * XML API 호출
+     *
+     * Type=xml
+     *
+     * 별도의 API KEY를 사용하지 않습니다.
+     */
+
+    async function getMeal() {
+
+      const selectedDate =
+        dateInput.value;
+
+      if (!selectedDate) {
+        return;
+      }
+
+
+      const apiDate =
+        formatApiDate(selectedDate);
+
+
+      dateTitle.innerHTML = `
+        &lt;h2&gt;
+          ${formatKoreanDate(selectedDate)}
+        &lt;/h2&gt;
+
+        &lt;p&gt;
+          경안고등학교 급식 메뉴
+        &lt;/p&gt;
+      `;
+
+
+      showLoading();
+
+
+      const url =
+        `${API_URL}` +
+        `?ATPT_OFCDC_SC_CODE=${OFFICE_CODE}` +
+        `&amp;SD_SCHUL_CODE=${SCHOOL_CODE}` +
+        `&amp;MLSV_YMD=${apiDate}` +
+        `&amp;Type=xml`;
+
+
+      try {
+
+        const response =
+          await fetch(url);
+
+
+        if (!response.ok) {
+          throw new Error(
+            `HTTP 오류 ${response.status}`
+          );
+        }
+
+
+        const xmlText =
+          await response.text();
+
+
+        /*
+         * XML 파싱
+         */
+
+        const parser =
+          new DOMParser();
+
+        const xml =
+          parser.parseFromString(
+            xmlText,
+            &quot;application/xml&quot;
+          );
+
+
+        /*
+         * XML 파싱 오류 확인
+         */
+
+        const parserError =
+          xml.querySelector(&quot;parsererror&quot;);
+
+        if (parserError) {
+          throw new Error(
+            &quot;XML 데이터를 해석할 수 없습니다.&quot;
+          );
+        }
+
+
+        /*
+         * RESULT가 존재하는 경우
+         */
+
+        const resultCode =
+          xml.querySelector(&quot;RESULT &gt; CODE&quot;);
+
+        if (resultCode) {
+
+          const code =
+            resultCode.textContent.trim();
+
+          if (code !== &quot;INFO-000&quot;) {
+
+            const message =
+              xml.querySelector(
+                &quot;RESULT &gt; MESSAGE&quot;
+              )?.textContent ||
+              &quot;API 요청 결과를 확인할 수 없습니다.&quot;;
+
+            showEmpty();
+
+            return;
+          }
+        }
+
+
+        /*
+         * row 가져오기
+         */
+
+        const rows =
+          [...xml.querySelectorAll(&quot;row&quot;)];
+
+
+        if (rows.length === 0) {
+          showEmpty();
+          return;
+        }
+
+
+        /*
+         * 같은 날짜의 급식 데이터만 표시
+         */
+
+        const validRows =
+          rows.filter(row =&gt; {
+
+            const date =
+              row.querySelector(
+                &quot;MLSV_YMD&quot;
+              )?.textContent?.trim();
+
+            return date === apiDate;
+          });
+
+
+        if (validRows.length === 0) {
+          showEmpty();
+          return;
+        }
+
+
+        /*
+         * 화면 출력
+         */
+
+        mealContainer.innerHTML =
+          validRows
+            .map(row =&gt; {
+
+              const data = {};
+
+              row.children &amp;&amp;
+              [...row.children].forEach(child =&gt; {
+                data[child.tagName] =
+                  child.textContent.trim();
+              });
+
+              return createMealSection(data);
+
+            })
+            .join(&quot;&quot;);
+
+
+      } catch (error) {
+
+        console.error(error);
+
+        showError(
+          &quot;브라우저에서 NEIS API에 연결하지 못했습니다. &quot; +
+          &quot;파일을 로컬 서버로 실행하거나 CORS 설정을 확인해주세요.&quot;
+        );
+      }
+    }
+
+
+    /*
+     * 이벤트
+     */
+
+    searchButton.addEventListener(
+      &quot;click&quot;,
+      getMeal
+    );
+
+
+    dateInput.addEventListener(
+      &quot;keydown&quot;,
+      event =&gt; {
+
+        if (event.key === &quot;Enter&quot;) {
+          getMeal();
+        }
+
+      }
+    );
+
+
+    document
+      .querySelectorAll(&quot;.quick-button&quot;)
+      .forEach(button =&gt; {
+
+        button.addEventListener(
+          &quot;click&quot;,
+          () =&gt; {
+
+            const offset =
+              Number(
+                button.dataset.offset
+              );
+
+            changeDate(offset);
+
+          }
+        );
+
+      });
+
+
+    /*
+     * 초기 날짜 = 오늘
+     */
+
+    dateInput.value =
+      getLocalDate();
+
+
+    /*
+     * 페이지 로딩 후 오늘 급식 자동 조회
+     */
+
+    getMeal();
+
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>25. 개인 연구 자료 (Reverse Engineering/ rea, security-audit-skill)</title><meta name="data-notion-page-icon" content="📝"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%93%9D%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="40733418-eb2d-80fb-9157-fe26e3510b6e" class="page sans" data-notion-page-icon="📝"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="📝"></span></div><h1 class="page-title" dir="auto">25. 개인 연구 자료 (Reverse Engineering/ rea, security-audit-skill)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="40733418-eb2d-8093-aa84-f1786b40f87f" class="" dir="auto">1. Reverse Engineering란?</h1><p id="40733418-eb2d-8033-9603-f3caa660a30f" class="" dir="auto">AI 에이전트가 직접 앱, 웹 등을 들어가서 기능들을 똑같이 구현하는 것을 말합니다.</p><h1 id="40733418-eb2d-80ed-94a5-cf7347ff2325" class="" dir="auto">RE의 장점</h1><p id="40733418-eb2d-8065-9956-cbf295306453" class="" dir="auto">리버스 엔지니어링은 원래 나와있던 앱, 웹들의 장점들은 그대로 유지하고 원래 앱, 웹을 개선하는 기능을 추가하여 소프트웨어들의 평균적인 수준을 높일 수 있습니다. hwp와 같은 사례처럼 다른 회사들이 한 회사의 기술을 따라잡지 못하여 소프트웨어 발전이 느린 시장에서 다른 회사들이 기술을 따라잡을 수 있도록 하여 평균적인 수준을 높일 수 있습니다.</p><h1 id="40733418-eb2d-806b-85b0-ecfc4d1b211a" class="" dir="auto">RE의 단점</h1><p id="40733418-eb2d-8004-822d-cc628a27910b" class="" dir="auto"><a href="https://zdnet.co.kr/view/?no=20261020093050">https://zdnet.co.kr/view/?no=20261020093050</a>에 따르면 현재 인디게임 시장에서 게임이 출시하기도 전에 먼저 똑같은 게임을 출시하는 사건이 많아지고 있습니다. 이것은 게임이 나오기 전 베타 테스트나 얼리 엑세스 과정에서 리버스 엔지니어링 기술을 통해 복제하는 것 때문에 생깁니다.</p><h1 id="40733418-eb2d-8053-9a78-c61cde0cd12a" class="" dir="auto">RE 사용법</h1><p id="40733418-eb2d-80d3-9fc1-f9cdb9156262" class="" dir="auto">기본적으로 codex나 claude code 등에 요청하면 복제를 하지만 오류가 많고 판단이 굉장히 오래 걸립니다. 하지만 최근에 나온 <a href="https://github.com/morluto/rea">https://github.com/morluto/rea</a> 라는 소스를 사용하여 만들면 오류를 줄이면서 시간까지 획기적으로 줄어듭니다. </p><h1 id="40733418-eb2d-8011-85da-e545f88bd74b" class="" dir="auto">프로젝트 진행 과정</h1><p id="40733418-eb2d-8020-9843-e770ae7070fb" class="" dir="auto">리버스 엔지니어링을 통해 만들 것을 <a href="https://eloquent-chebakia-ade395.netlify.app/">https://eloquent-chebakia-ade395.netlify.app/</a>로 선정했고 <a href="https://github.com/morluto/rea">https://github.com/morluto/rea</a> 소스를 이용하여 만드는 것으로 계획을 세웠습니다. 처음에는  <a href="https://github.com/morluto/rea">https://github.com/morluto/rea</a> 사용법을 몰랐기에 이 저장소에 나와있는 사이트 <a href="https://rea.tools/">https://rea.tools/</a>를 통해 학습했습니다. 이 사이트에서는 시작하기 전에  Node.js가 깔려 있어야 가능하다고 나와있습니다. 그래서 저는 Node.js를 깐 뒤 설정했습니다. 그 뒤 codex를 사용하여 이 스킬을 사용하였습니다.</p><h1 id="40733418-eb2d-8054-acbb-cf8e3a590bde" class="" dir="auto">RE 결과물</h1><p id="40733418-eb2d-8063-aaf5-fa276adcfbe6" class="" dir="auto">아래와 같은 프롬프트를 사용하여 사이트 기능 복제를 맡겼습니다. 그 결과 다음과 같은 결과가 나왔습니다.</p><p id="40733418-eb2d-801e-a955-c9acbe83f3ba" class="" dir="auto"><strong>원본사이트</strong><br/><a href="https://eloquent-chebakia-ade395.netlify.app/">https://eloquent-chebakia-ade395.netlify.app/</a></p><p id="40733418-eb2d-80d6-8dcb-f1bae58ca89a" class="" dir="auto"><strong>RE 활용 사이트</strong><br/><a href="https://dpsej0129.github.io/ai-smart-recycling/">https://dpsej0129.github.io/ai-smart-recycling/</a></p><h3 id="40733418-eb2d-801c-bca7-cde94840231b" class="" dir="auto">원본 사이트</h3><figure id="40733418-eb2d-8055-8001-edd29d8d76a3" class="image" data-notion-image="image%2047.png" dir="ltr"><a href="image%2047.png"><img style="width:703.96875px" src="image%2047.png"/></a></figure><h3 id="40733418-eb2d-80e9-924d-cf2c7d30a086" class="" dir="auto">REA를 사용하여 제작한 사이트</h3><figure id="40733418-eb2d-80cd-9522-c97beffede92" class="image" data-notion-image="image%2048.png" dir="ltr"><a href="image%2048.png"><img style="width:336px" src="image%2048.png"/></a></figure><h1 id="40733418-eb2d-8033-9a5e-f6939f004a0b" class="" dir="auto">사용 프롬프트</h1><h1 id="40733418-eb2d-80be-a4ff-f719e84dd3f2" class="" dir="auto">Rea(Reverse Engineering Anything)를 활용한 웹사이트 역공학 및 복제·배포</h1><h2 id="40733418-eb2d-8027-831b-c0893b00b714" class="" dir="auto">목표</h2><p id="40733418-eb2d-80a6-96d8-f6ddf5929e8e" class="" dir="auto">Rea(Reverse Engineering Anything)를 활용하여 다음 원본 웹사이트를 역공학하고, 디자인·레이아웃·기능·사용자 인터랙션을 최대한 동일하게 재현한 웹사이트를 구현한 뒤 내 GitHub 저장소에 업로드하고 배포하라.</p><ul id="40733418-eb2d-8071-b626-c1d9217fded6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>원본 웹사이트:</strong> https://eloquent-chebakia-ade395.netlify.app/</li></ul><ul id="40733418-eb2d-8092-8bc0-f09da2c72ff2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>핵심 도구:</strong> Rea (Reverse Engineering Anything)</li></ul><ul id="40733418-eb2d-80b2-a3d0-dce51fc1fd5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>최종 목표:</strong> 원본과 시각적·기능적으로 최대한 일치하는 실행 가능한 웹사이트를 완성하고 공개 URL로 배포한다.</li></ul><h2 id="40733418-eb2d-80ca-862a-fd75241cbc04" class="" dir="auto">1단계. Rea를 이용한 원본 웹사이트 역공학</h2><p id="40733418-eb2d-8058-9699-e26c2253acdd" class="" dir="auto">Rea를 활용하여 원본 웹사이트를 체계적으로 분석하라.</p><ol type="1" id="40733418-eb2d-800d-bc90-c2354614e074" class="numbered-list" start="1" dir="auto"><li>원본 사이트의 전체 페이지와 접근 가능한 모든 경로를 조사한다.</li></ol><ol type="1" id="40733418-eb2d-80e6-b6c2-d8c8056b22a2" class="numbered-list" start="2" dir="auto"><li>페이지별 DOM 구조, 컴포넌트 계층, 레이아웃, 콘텐츠 구조 및 스타일을 분석한다.</li></ol><ol type="1" id="40733418-eb2d-8085-a5a1-f3f31edce5f8" class="numbered-list" start="3" dir="auto"><li>색상, 폰트, 글자 크기, 여백, 패딩, 정렬, 테두리, 그림자, 반응형 중단점 등 디자인 시스템을 파악한다.</li></ol><ol type="1" id="40733418-eb2d-8056-9bc6-e3c675de848a" class="numbered-list" start="4" dir="auto"><li>이미지, 아이콘, 로고, 배경, 폰트 및 기타 정적 리소스를 식별한다.</li></ol><ol type="1" id="40733418-eb2d-8015-b5ee-f76cd5600cc8" class="numbered-list" start="5" dir="auto"><li>버튼, 링크, 내비게이션, 드롭다운, 모달, 탭, 폼, 스크롤 애니메이션 등 사용자 인터랙션을 조사한다.</li></ol><ol type="1" id="40733418-eb2d-8051-b63d-e173989528b4" class="numbered-list" start="6" dir="auto"><li>화면 크기에 따른 레이아웃 변화와 모바일·태블릿·데스크톱 대응 방식을 확인한다.</li></ol><ol type="1" id="40733418-eb2d-80f1-9e10-fea06cde2744" class="numbered-list" start="7" dir="auto"><li>Rea로 확인할 수 있는 네트워크 요청, API 연동, 데이터 구조 및 동적 동작을 분석하되, 접근 권한이 없는 데이터나 비공개 시스템에 접근하려고 시도하지 않는다.</li></ol><ol type="1" id="40733418-eb2d-80ba-952b-f49b340f6d50" class="numbered-list" start="8" dir="auto"><li>분석 결과를 바탕으로 페이지 구조, 컴포넌트 목록, 디자인 토큰, 기능 명세를 정리한다.</li></ol><p id="40733418-eb2d-802a-a293-df4da6bbe6bd" class="" dir="auto">원본을 충분히 분석하기 전에 임의로 구현을 시작하지 마라. 분석 과정에서 확인할 수 없는 부분은 추측으로 확정하지 말고 불확실한 항목으로 기록한다.</p><h2 id="40733418-eb2d-80a2-acb7-e7115ceb5023" class="" dir="auto">2단계. 프로젝트 구조 및 기술 스택 결정</h2><ol type="1" id="40733418-eb2d-80a8-baba-e9fad6f26910" class="numbered-list" start="1" dir="auto"><li>Rea의 분석 결과를 바탕으로 원본의 구조와 동작을 가장 잘 재현할 수 있는 기술 스택을 선택한다.</li></ol><ol type="1" id="40733418-eb2d-808a-a693-c49913d2e723" class="numbered-list" start="2" dir="auto"><li>기존 프로젝트가 있다면 먼저 파일 구조와 설정을 조사하고, 불필요하게 기존 구성을 변경하지 않는다.</li></ol><ol type="1" id="40733418-eb2d-8063-a13c-c1e96384cfd6" class="numbered-list" start="3" dir="auto"><li>프로젝트가 없다면 유지보수와 배포에 적합한 구조로 새 프로젝트를 생성한다.</li></ol><ol type="1" id="40733418-eb2d-809e-827a-dec67c29bd04" class="numbered-list" start="4" dir="auto"><li>공통 UI를 재사용 가능한 컴포넌트로 분리하고, 스타일·콘텐츠·로직을 적절히 구성한다.</li></ol><ol type="1" id="40733418-eb2d-80f2-9642-e1c7a4a0c28d" class="numbered-list" start="5" dir="auto"><li>라우팅, 환경 변수, 정적 리소스 경로, 빌드 및 배포 설정을 준비한다.</li></ol><h2 id="40733418-eb2d-80d2-aefd-f079f54c1145" class="" dir="auto">3단계. 원본 웹사이트 재현</h2><p id="40733418-eb2d-80c1-b57e-f5c2a39f2586" class="" dir="auto">Rea의 분석 결과를 구현 기준으로 삼아 원본 사이트를 최대한 충실하게 재현하라.</p><h3 id="40733418-eb2d-8053-9da4-e782a92c090b" class="" dir="auto">시각적 재현</h3><ul id="40733418-eb2d-802c-b53e-ccead1140acc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">페이지별 레이아웃과 콘텐츠 배치</li></ul><ul id="40733418-eb2d-8097-b9f8-d1e01106bcb5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">헤더, 내비게이션, 본문, 푸터 등 공통 영역</li></ul><ul id="40733418-eb2d-80fa-8073-cb8f4d5b10ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">폰트, 글자 크기, 굵기, 행간 및 색상</li></ul><ul id="40733418-eb2d-806f-b525-d1e6f258e147" class="bulleted-list" dir="auto"><li style="list-style-type:disc">이미지, 아이콘, 로고 및 배경</li></ul><ul id="40733418-eb2d-8028-ae68-e364b1a87ecb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">간격, 정렬, 너비, 높이, 테두리 및 그림자</li></ul><ul id="40733418-eb2d-80a4-971b-d674680a2288" class="bulleted-list" dir="auto"><li style="list-style-type:disc">호버, 포커스, 활성화 및 전환 애니메이션</li></ul><ul id="40733418-eb2d-801e-ad74-f48c0937e23a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">데스크톱, 태블릿, 모바일 반응형 레이아웃</li></ul><h3 id="40733418-eb2d-802f-9a14-dbc2782a7fa8" class="" dir="auto">기능적 재현</h3><ul id="40733418-eb2d-8090-b4b7-f52f00dadbc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">메뉴와 링크의 이동 동작</li></ul><ul id="40733418-eb2d-80b4-a06c-d95b7598233f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">버튼 및 주요 CTA의 동작</li></ul><ul id="40733418-eb2d-804d-9bb2-d35822b80b54" class="bulleted-list" dir="auto"><li style="list-style-type:disc">탭, 드롭다운, 모달 및 아코디언</li></ul><ul id="40733418-eb2d-8074-9c41-ee70cec2cc36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">입력 폼의 유효성 검사와 제출 동작</li></ul><ul id="40733418-eb2d-808c-93e9-fe3fac1d8a0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">검색, 필터링, 정렬 등 원본에서 확인된 기능</li></ul><ul id="40733418-eb2d-80de-a1d2-d810c4260734" class="bulleted-list" dir="auto"><li style="list-style-type:disc">원본에서 사용하는 API 또는 동적 데이터 처리</li></ul><ul id="40733418-eb2d-80a0-8cf2-c712b55379bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">로딩, 오류, 빈 상태 등 주요 UI 상태</li></ul><p id="40733418-eb2d-8036-b5f1-ce86deb605f7" class="" dir="auto">원본에서 확인된 기능은 가능한 한 동일하게 구현한다. 백엔드나 외부 API가 없어 재현할 수 없는 기능은 임의로 성공한 것처럼 만들지 말고, 필요한 의존성과 제약을 명시한다.</p><h2 id="40733418-eb2d-8004-b124-ee1aa2152cbc" class="" dir="auto">4단계. 시각적 비교 및 반복 개선</h2><p id="40733418-eb2d-807b-be4f-cf98b113a058" class="" dir="auto">단순히 페이지가 렌더링되는 것만으로 완료 처리하지 마라.</p><ol type="1" id="40733418-eb2d-8046-8eec-eb8e1ac6705b" class="numbered-list" start="1" dir="auto"><li>원본과 복제 사이트를 동일한 뷰포트 크기에서 비교한다.</li></ol><ol type="1" id="40733418-eb2d-801d-b21b-d56d7f3ebd19" class="numbered-list" start="2" dir="auto"><li>첫 화면뿐 아니라 페이지 전체의 주요 구간을 비교한다.</li></ol><ol type="1" id="40733418-eb2d-80ba-aa98-f7d1aa6e11fd" class="numbered-list" start="3" dir="auto"><li>주요 요소의 위치, 크기, 간격, 색상, 폰트 및 이미지 차이를 확인한다.</li></ol><ol type="1" id="40733418-eb2d-80dd-a719-c02809908e84" class="numbered-list" start="4" dir="auto"><li>발견된 차이를 우선순위에 따라 수정한다.</li></ol><ol type="1" id="40733418-eb2d-8090-aa7b-f93c70b7a388" class="numbered-list" start="5" dir="auto"><li>모바일 및 태블릿 화면에서도 동일한 비교 과정을 진행한다.</li></ol><ol type="1" id="40733418-eb2d-804c-a893-db55bfe9dfcd" class="numbered-list" start="6" dir="auto"><li>주요 인터랙션을 직접 테스트하고 동작 오류를 수정한다.</li></ol><ol type="1" id="40733418-eb2d-8004-ad53-e0710df5ce42" class="numbered-list" start="7" dir="auto"><li>가능하다면 스크린샷 비교를 활용해 시각적 차이를 반복적으로 줄인다.</li></ol><p id="40733418-eb2d-80cf-9fab-dae38d1c6eae" class="" dir="auto">특히 첫 화면의 레이아웃, 헤더, 주요 제목, 이미지, CTA, 섹션 간격 등 시각적 인상에 큰 영향을 주는 요소를 우선적으로 맞춘다.</p><h2 id="40733418-eb2d-804f-a23e-fe8035c1092a" class="" dir="auto">5단계. 코드 및 품질 검증</h2><ul id="40733418-eb2d-8020-940e-fb8ea86c05ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">개발 서버를 실행하여 주요 페이지를 확인한다.</li></ul><ul id="40733418-eb2d-80bd-bc86-ea5cc6d619aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">프로덕션 빌드를 실행하고 빌드 오류를 해결한다.</li></ul><ul id="40733418-eb2d-8028-9fb0-dd2ae6330593" class="bulleted-list" dir="auto"><li style="list-style-type:disc">브라우저 콘솔 오류 및 네트워크 오류를 확인한다.</li></ul><ul id="40733418-eb2d-8056-a224-ca3323f68438" class="bulleted-list" dir="auto"><li style="list-style-type:disc">깨진 이미지, 잘못된 링크, 누락된 리소스를 수정한다.</li></ul><ul id="40733418-eb2d-803d-99a9-c29b4891d453" class="bulleted-list" dir="auto"><li style="list-style-type:disc">반응형 레이아웃과 키보드 접근성을 점검한다.</li></ul><ul id="40733418-eb2d-8046-938f-cc2ac8d59a74" class="bulleted-list" dir="auto"><li style="list-style-type:disc">주요 사용자 플로우를 테스트한다.</li></ul><ul id="40733418-eb2d-8090-83f5-e9b6495d8a2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">새로고침 및 직접 URL 접근 시 라우팅이 정상적으로 작동하는지 확인한다.</li></ul><ul id="40733418-eb2d-805e-8a5e-f03e117b0d59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">API 키, 토큰, 비밀번호 및 기타 비밀 정보가 저장소에 포함되지 않도록 확인한다.</li></ul><h2 id="40733418-eb2d-80fe-8d42-e0e771feb025" class="" dir="auto">6단계. GitHub 업로드</h2><p id="40733418-eb2d-80e9-b893-cc02cd50b0f4" class="" dir="auto">내 GitHub 계정에 접근할 수 있는 인증 및 권한이 있다면 다음 작업을 수행하라.</p><ol type="1" id="40733418-eb2d-8012-a6a4-eb36ee2f1f51" class="numbered-list" start="1" dir="auto"><li>사용할 저장소가 지정되어 있는지 확인한다.</li></ol><ol type="1" id="40733418-eb2d-8024-8ebc-e9d44520328b" class="numbered-list" start="2" dir="auto"><li>저장소가 지정되어 있다면 해당 저장소의 기존 파일과 브랜치를 확인하고 안전하게 작업한다.</li></ol><ol type="1" id="40733418-eb2d-809e-a131-e172b6289968" class="numbered-list" start="3" dir="auto"><li>저장소가 지정되어 있지 않다면 적절한 이름의 새 저장소를 만들 수 있는지 확인한다.</li></ol><ol type="1" id="40733418-eb2d-8097-9dc2-f9374f0f78e5" class="numbered-list" start="4" dir="auto"><li>소스 코드, 설정 파일, 문서 및 배포 워크플로를 업로드한다.</li></ol><ol type="1" id="40733418-eb2d-801e-be1e-e2b28030695a" class="numbered-list" start="5" dir="auto"><li><code>.env</code>, 인증 정보, 개인 토큰, 불필요한 의존성 폴더 및 민감한 파일은 커밋하지 않는다.</li></ol><ol type="1" id="40733418-eb2d-8018-ab85-d7bb711f2330" class="numbered-list" start="6" dir="auto"><li>의미 있는 커밋 메시지를 사용하고 업로드 결과를 확인한다.</li></ol><p id="40733418-eb2d-80d8-9f6f-e1c38ac7b498" class="" dir="auto">저장소 생성이나 업로드에 필요한 권한이 없다면 해당 단계에서 멈춰 필요한 권한 또는 저장소 URL을 요청한다. 성공했다고 허위로 보고하지 마라.</p><h2 id="40733418-eb2d-80f8-8f0c-ee9af4eb41cb" class="" dir="auto">7단계. 웹사이트 배포</h2><p id="40733418-eb2d-8062-a755-c1fde7e01a4a" class="" dir="auto">프로젝트 구조와 기술 스택에 가장 적합한 배포 방식을 선택한다.</p><ul id="40733418-eb2d-80f6-beab-f48807b5e2c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GitHub Pages에서 지원하는 정적 웹사이트라면 GitHub Pages를 우선 검토한다.</li></ul><ul id="40733418-eb2d-807a-b1e4-edd17445d46c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">빌드 과정이 필요하다면 GitHub Actions를 구성해 자동 빌드 및 배포를 수행한다.</li></ul><ul id="40733418-eb2d-8080-856b-ff68e6977afb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">서버 측 런타임이나 별도의 백엔드가 필요한 경우 GitHub Pages만으로 충분하다고 가정하지 말고 적합한 배포 환경을 검토한다.</li></ul><ul id="40733418-eb2d-8002-8ec8-c8dede9842c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SPA 라우팅, 정적 파일 경로, 빌드 출력 디렉터리 및 환경 변수 설정을 확인한다.</li></ul><p id="40733418-eb2d-806a-bdcc-e33e1adf9108" class="" dir="auto">배포 후 공개 URL에 실제로 접속하여 페이지 렌더링, 주요 경로, 리소스 로딩 및 인터랙션을 검증한다. 배포가 실패하면 원인을 분석하고 가능한 범위에서 수정한 뒤 재배포한다.</p><h2 id="40733418-eb2d-80d6-9b64-fa4dcbfff56a" class="" dir="auto">8단계. 최종 완료 보고</h2><p id="40733418-eb2d-8078-a016-f76ca1551d71" class="" dir="auto">작업이 끝나면 다음 정보를 정리해 보고하라.</p><ol type="1" id="40733418-eb2d-8084-8527-e32fbecd1421" class="numbered-list" start="1" dir="auto"><li><strong>원본 분석:</strong> Rea로 확인한 페이지 구조, 주요 컴포넌트 및 기능</li></ol><ol type="1" id="40733418-eb2d-80af-b74a-d0b3e7ac868b" class="numbered-list" start="2" dir="auto"><li><strong>구현 결과:</strong> 재현한 페이지와 기능, 원본과의 주요 차이점</li></ol><ol type="1" id="40733418-eb2d-8032-ba2d-e5f40bf5c4a4" class="numbered-list" start="3" dir="auto"><li><strong>기술 스택:</strong> 사용한 프레임워크, 라이브러리 및 빌드 도구</li></ol><ol type="1" id="40733418-eb2d-80fa-b73c-cdd17d308a08" class="numbered-list" start="4" dir="auto"><li><strong>GitHub 저장소:</strong> 실제 저장소 URL</li></ol><ol type="1" id="40733418-eb2d-8033-acd0-e6ffafb6dac5" class="numbered-list" start="5" dir="auto"><li><strong>배포 사이트:</strong> 실제 접속 가능한 공개 URL</li></ol><ol type="1" id="40733418-eb2d-8018-8899-d1d19264836f" class="numbered-list" start="6" dir="auto"><li><strong>검증 결과:</strong> 빌드, 페이지 접근, 반응형 및 기능 테스트 결과</li></ol><ol type="1" id="40733418-eb2d-803e-8873-ec890da8b7a4" class="numbered-list" start="7" dir="auto"><li><strong>미해결 항목:</strong> 재현하지 못한 기능, 외부 의존성 및 추가 조치</li></ol><ol type="1" id="40733418-eb2d-8074-995b-c8dea2b748b6" class="numbered-list" start="8" dir="auto"><li><strong>실행 방법:</strong> 로컬에서 프로젝트를 실행하는 명령어</li></ol><h2 id="40733418-eb2d-80d5-a882-cd375edb9815" class="" dir="auto">필수 실행 원칙</h2><ul id="40733418-eb2d-8039-894b-d8e73473fefb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Rea를 핵심 역공학 도구로 활용하고, 분석 결과를 실제 구현에 반영한다.</li></ul><ul id="40733418-eb2d-80f1-92ea-ee8585eee7ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">원본 사이트의 외형뿐 아니라 확인 가능한 기능과 동작도 재현한다.</li></ul><ul id="40733418-eb2d-8068-851a-da2a196ebd67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">실제 파일을 생성하고 실행하며, 검증 가능한 결과를 기준으로 작업한다.</li></ul><ul id="40733418-eb2d-8049-b669-d68735269a8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">가능한 작업은 단계별로 직접 진행하고, 불필요한 확인 질문은 최소화한다.</li></ul><ul id="40733418-eb2d-80c6-8313-fdb7e549e582" class="bulleted-list" dir="auto"><li style="list-style-type:disc">계정 권한, 인증 정보, 저장소 URL 등 실제로 필요한 정보가 없을 때만 사용자에게 요청한다.</li></ul><ul id="40733418-eb2d-80de-8832-f0e94a65b65f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">원본에 접근할 수 없는 경우 이를 명확하게 보고하고, 접근 가능한 자료를 바탕으로 진행한다.</li></ul><ul id="40733418-eb2d-8027-95a2-d6e5381c1577" class="bulleted-list" dir="auto"><li style="list-style-type:disc">원본의 소스 코드나 리소스에 대한 사용 권한을 확인하고, 권한이 없는 비공개 자산은 무단으로 사용하지 않는다.</li></ul><ul id="40733418-eb2d-8055-a1f7-d4ed0a31e932" class="bulleted-list" dir="auto"><li style="list-style-type:disc">테스트하거나 실제로 완료하지 않은 작업은 완료했다고 주장하지 않는다.</li></ul><p id="40733418-eb2d-8088-985b-f91c865a3c9b" class="" dir="auto"><strong>최종 성공 기준:</strong> 원본 사이트를 Rea로 분석하고, 그 결과를 기반으로 동작하는 복제 사이트를 구현하며, GitHub 저장소 업로드와 공개 배포까지 완료하고 실제 URL로 검증한다.</p><h1 id="40e33418-eb2d-8067-bbfd-cbe4822eb435" class="" dir="auto">2. Security-audit-skill이란?</h1><p id="40e33418-eb2d-80cf-ae68-d2faad0ff529" class="" dir="auto">Cloudflare가 공개한 오픈소스 스킬이다. 이 스킬에서는 코딩 에이전트들이 보안 감시자로 바꿔주고 이러한 에이전트들은 코드를 정찰, 취약점 탐색, 후보 검증, 구조화된 출력, 독립 검증, 리포트 작성을 수행하게 하는 것이다.</p><h1 id="40e33418-eb2d-8002-8dcd-cf80c0be8d7f" class="" dir="auto">장점</h1><p id="40e33418-eb2d-8061-9b0e-c4fd98a077ff" class="" dir="auto">발견자와 검증자를 분리한 뒤 후보마다 새로운 검증 에이전트가 반증을 시도해 발견한 에이전트가 직접 검증하지 않는다 따라서 자신의 결과물을 무조건 믿는 일을 줄일 수 있어서 정확성이 올라간다.</p><h1 id="40e33418-eb2d-806a-ab25-d7f074fb4b9c" class="" dir="auto">단점</h1><p id="40e33418-eb2d-8085-b9be-f66b54743a60" class="" dir="auto">토큰이 매우 많이 들어서 여러번 쓰기는 힘들 수 있습니다.</p><h1 id="40e33418-eb2d-80b8-893a-e6438d979787" class="" dir="auto">사용법</h1><p id="40e33418-eb2d-8015-85ed-c07a3b5c4788" class="" dir="auto"><a href="https://github.com/cloudflare/security-audit-skill">https://github.com/cloudflare/security-audit-skill</a>을 통해 설치한 뒤 codex나 claude code 같은 코딩 에이전트에게 보안 검사를 해달라고 요청하여 사용할 수 있습니다.</p><h1 id="40e33418-eb2d-80bf-bb7e-c4e97f8a7f18" class="" dir="auto">프로젝트 진행 과정</h1><p id="40e33418-eb2d-80bd-bf55-f4f09c80b0d9" class="" dir="auto"><a href="https://github.com/morluto/rea">https://github.com/morluto/rea</a> 를 통해 만들었던 사이트는 바이브 코딩을 하여 만든 것이기 때문에 보안 취약점이 많을 것이라고 생각했습니다. 그래서 저는 최근 Cloudflare가 공개한 <a href="https://github.com/cloudflare/security-audit-skill">https://github.com/cloudflare/security-audit-skill</a>를 사용하여 보안 취약점을 찾았으며 결과 또한 예상대로 짧은 코드임에도 불구하고 보안 취약점이 존재했습니다. 그래서 저는 <a href="https://github.com/cloudflare/security-audit-skill">https://github.com/cloudflare/security-audit-skill</a>을 사용해 찾은 결과를 바탕으로 보안 취약점을 보완했습니다.</p><h1 id="40e33418-eb2d-80e5-8291-ed5849e0029f" class="" dir="auto">Security-audit-skill 느낀점</h1><p id="40e33418-eb2d-8053-96c1-edaa21cabcc6" class="" dir="auto">바이브 코딩이 증가함에 따라 보안 취약점이 많이 생기는 문제를 이 스킬을 통해 많은 보안 취약점을 발견하고 수정할 수 있다는 것에서 큰 흥미를 느꼈고 앞으로 만들 프로젝트에서 다양하게 활용해 보안을 향상시켜야 겠다고 생각했습니다.</p><h1 id="40e33418-eb2d-8099-b180-d56e43367639" class="" dir="auto">앞서 만든 사이트에서의 결과물</h1><p id="40e33418-eb2d-80ad-8a25-c2b038217a2b" class="" dir="auto">다음과 같은 결과가 나왔습니다.</p><figure id="40e33418-eb2d-8053-8f9d-c875b45c58b6" class="image" data-notion-image="image%2049.png" dir="ltr"><a href="image%2049.png"><img style="width:703.984375px" src="image%2049.png"/></a></figure><p id="40e33418-eb2d-80ed-8e67-d95a93e7b668" class="" dir="auto">이 결과를 분석하면 <strong>예약 명령 충돌 재현</strong>은 AI 분류 클래스 중 RESET이라는 클래스가 존재하면 분류하다 초기화 명령을 보내게 됩니다. 두번째 <strong>외부 스크립트 무결성</strong>은 이 웹은 인터넷을 통해 AI 라이브러리를 가져오는데 해당 파일이 악성 코드로 바뀌면 사용자 브라우저에서 실행될 수 있어서 SRI라는 파일 검사가 필요하다는 의미입니다. 세번째로 <strong>배포 확인 필요</strong>는 Teachable machine AI 모델이 아닌 악성 코드 파일을 불러올 수 있기에 CSP라는 것을 활용해 Teachable machine AI 모델만 불러올 수 있도록 해야한다는 의미입니다.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
