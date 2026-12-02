@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1일차 내용정리 · 김태빈 포트폴리오</title>
+<meta name="description" content="IDE란? 한국어로 통합 개발 환경이라고 부르며 소프트웨어를 개발할 때 사용하는 코드 편집기, 컴파일러, 디버거 등을 하나의 소프트웨어로 묶어놓은 도구를 말한다. 아두이노 보드의 기본 구성 마이크로…">
+<meta property="og:title" content="1일차 내용정리 · 김태빈 포트폴리오">
+<meta property="og:description" content="IDE란? 한국어로 통합 개발 환경이라고 부르며 소프트웨어를 개발할 때 사용하는 코드 편집기, 컴파일러, 디버거 등을 하나의 소프트웨어로 묶어놓은 도구를 말한다. 아두이노 보드의 기본 구성 마이크로…">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/vendor/prism/prism-theme.css">
+</head>
+<body class="page-doc">
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">TB</span><span class="brand-name">김태빈</span></a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="../index.html#projects">프로젝트</a>
+      <a href="../index.html#archive">전체 기록</a>
+      <a href="../gallery.html">갤러리</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드 전환"><span class="ti-sun">☀︎</span><span class="ti-moon">☾</span></button>
+  </div>
+</header>
+<main id="main">
+  <div class="doc-hero" data-cat="notes">
+    <div class="wrap-narrow">
+      <nav class="crumbs" aria-label="경로"><a href="../index.html">홈</a><span>/</span><a href="../index.html#archive">전체 기록</a><span>/</span><span aria-current="page">1일차 내용정리</span></nav>
+      <div class="doc-icon" aria-hidden="true">💾</div>
+      <h1 class="doc-title">3. 1일차 내용정리</h1>
+      <div class="doc-meta"><span class="chip chip-notes">수업 기록</span><span class="meta-item">1학기</span><span class="meta-item">1일차</span><span class="meta-item">이미지 5장</span></div>
+    </div>
+  </div>
+  <article class="wrap-narrow doc-body notion">
+<ol class="numbered-list" id="31933418-eb2d-80da-94a6-ff86dd54fcc7" start="1" type="1"><li><strong>IDE란?</strong><ul class="bulleted-list" id="31933418-eb2d-80f5-bb66-d6129bc06ed3"><li>한국어로 통합 개발 환경이라고 부르며 소프트웨어를 개발할 때 사용하는 코드 편집기, 컴파일러, 디버거 등을 하나의 소프트웨어로 묶어놓은 도구를 말한다.</li></ul></li></ol><ol class="numbered-list" id="31933418-eb2d-80f4-b3ec-d7d380bb925e" start="2" type="1"><li><strong>아두이노 보드의 기본 구성</strong><ul class="bulleted-list" id="31933418-eb2d-80b9-868d-eac3ad943abf"><li>마이크로 컨트롤러 : 컴퓨터의 CPU 역할을 하며 연산을 하거나 데이터를 저장하는 일을 한다</li></ul><ul class="bulleted-list" id="31933418-eb2d-806e-9d71-ca426cd13676"><li>디지털 입출력핀 : 다른 장치와 연결을 시켜주고 불연속하다는 특징이 있다.</li></ul><ul class="bulleted-list" id="31933418-eb2d-80e0-a289-e2fd1fa570d9"><li>아날로그 입력핀 : 디지털 입출력 핀과 같이 다른 장치와 연결을 시켜 준다. 하지만 디지털 입출력 핀과 달리 아날로그 입력 장치와만 연결 할 수 있다.</li></ul><ul class="bulleted-list" id="31933418-eb2d-80bd-8dc3-db713ba29068"><li>GND : GND는 음극이랑 연결하여 쓸 수 있다. Arduino Uno R3에는 3개가 있어서 총 3개에 장치와 연결할 수 있다.</li></ul><ul class="bulleted-list" id="31933418-eb2d-8045-ada0-c2dae13b0ac8"><li>정전압 회로 : 전압을 일정 수준으로 맞춰주는 역할을 한다.</li></ul></li></ol><ol class="numbered-list" id="31933418-eb2d-8046-9349-e97967a9fb04" start="3" type="1"><li><strong>LED 작동하기</strong><ul class="bulleted-list" id="31933418-eb2d-8085-9007-f416cdeaf73b"><li>그림과 같이 LED의 음극과 GND를 연결하고 LED의 양극을 숫자와 연결한 뒤 실행을 하면 LED를 작동시킬 수 있다.</li></ul><figure class="n-image" style="max-width:230px"><a aria-label="이미지 크게 보기" class="zoom" data-caption="" data-h="334" data-lightbox="" data-w="246" href="../assets/img/image-4.webp"><img alt="1일차 내용정리 이미지" decoding="async" height="334" loading="lazy" sizes="(max-width: 760px) 100vw, 720px" src="../assets/img/image-4.webp" srcset="../assets/img/image-4-thumb.webp 246w, ../assets/img/image-4.webp 246w" width="246"/></a></figure></li></ol><ol class="numbered-list" id="31933418-eb2d-80fc-9e57-e08133704218" start="4" type="1"><li><strong>블록코딩과 텍스트코딩</strong><ul class="bulleted-list" id="31933418-eb2d-8029-b290-ddc666f84fe9"><li>블록코딩 : 프로그래밍 언어를 모르는 사람도 간단하게 블록을 배치해 코딩할 수 있다. 대표적인 블록코딩 프로그램으로는 스크래치와 엔트리가 있다.</li></ul><figure class="n-image" style="max-width:336px"><a aria-label="이미지 크게 보기" class="zoom" data-caption="" data-h="1222" data-lightbox="" data-w="736" href="../assets/img/image-5.webp"><img alt="1일차 내용정리 이미지" decoding="async" height="1222" loading="lazy" sizes="(max-width: 760px) 100vw, 720px" src="../assets/img/image-5.webp" srcset="../assets/img/image-5-thumb.webp 434w, ../assets/img/image-5.webp 736w" width="736"/></a></figure><ul class="bulleted-list" id="31933418-eb2d-8053-bd40-ee64ab649e92"><li>텍스트코딩 : 프로그래밍 언어를 배우지 않은 사람은 하기 어렵고 프로그래밍 언어를 통해 컴퓨터에게 명령을 내리는 것이다. 대표적인 프로그래밍 언어로는 파이썬, c언어, 코틀린 등이 있다.</li></ul><figure class="n-image" style="max-width:432px"><a aria-label="이미지 크게 보기" class="zoom" data-caption="" data-h="183" data-lightbox="" data-w="275" href="../assets/img/image-6.webp"><img alt="1일차 내용정리 이미지" decoding="async" height="183" loading="lazy" sizes="(max-width: 760px) 100vw, 720px" src="../assets/img/image-6.webp" srcset="../assets/img/image-6-thumb.webp 275w, ../assets/img/image-6.webp 275w" width="275"/></a></figure></li></ol><ol class="numbered-list" id="31933418-eb2d-8001-bd6c-f3eab9eb708f" start="5" type="1"><li><strong>저항기 읽는법</strong><ul class="bulleted-list" id="31933418-eb2d-8088-bd37-caabefae01ee"><li>저항기는 색띠를 보고 표와 비교해 알 수 있다. <br/>ex) 첫째 띠 갈색 =<mark class="highlight-brown"><strong> 1</strong></mark><br/>      둘째 띠 검정 = <strong>0</strong><br/>      셋째 띠 빨강 = <mark class="highlight-red"><strong>2</strong></mark><br/>      =<strong> </strong><mark class="highlight-brown"><strong>1</strong></mark> <mark class="highlight-default"><strong>0</strong></mark> X 10^<mark class="highlight-red"><strong>2 </strong></mark><mark class="highlight-default"><strong>= 1000</strong></mark></li></ul><figure class="n-image" style="max-width:370px"><a aria-label="이미지 크게 보기" class="zoom" data-caption="" data-h="182" data-lightbox="" data-w="386" href="../assets/img/image-7.webp"><img alt="1일차 내용정리 이미지" decoding="async" height="182" loading="lazy" sizes="(max-width: 760px) 100vw, 720px" src="../assets/img/image-7.webp" srcset="../assets/img/image-7-thumb.webp 386w, ../assets/img/image-7.webp 386w" width="386"/></a></figure><figure class="n-image" style="max-width:457px"><a aria-label="이미지 크게 보기" class="zoom" data-caption="" data-h="638" data-lightbox="" data-w="703" href="../assets/img/image-8.webp"><img alt="1일차 내용정리 이미지" decoding="async" height="638" loading="lazy" sizes="(max-width: 760px) 100vw, 720px" src="../assets/img/image-8.webp" srcset="../assets/img/image-8-thumb.webp 703w, ../assets/img/image-8.webp 703w" width="703"/></a></figure></li></ol><ol class="numbered-list" id="31933418-eb2d-805d-9904-d334a35eb424" start="6" type="1"><li><strong>멀티미터 활용 전압, 전류 측정방법</strong><ul class="bulleted-list" id="31933418-eb2d-8045-b8ec-d8196d34724a"><li>멀티미터의 (-) 부분에 LED의 양극과 연결하고 (+) 부분을 Arduino Uno R3의 디지털 입출력핀에 있는 숫자 부분과 연결하여 전류를 측정할 수 있다. </li></ul></li></ol>
+  </article>
+  <nav class="wrap-narrow prev-next" aria-label="이전·다음 기록">
+    <a class="pn pn-prev" href="02-travel-plan.html"><span class="pn-label">← 이전 기록</span><span class="pn-title">🗼 여행계획짜기 실습</span></a>
+    <a class="pn pn-next" href="04-day2-python-basics.html"><span class="pn-label">다음 기록 →</span><span class="pn-title">💾 2일차 내용정리</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 김태빈 · 경안고등학교 공동교육과정 「로봇 소프트웨어개발」 디지털 포트폴리오</p>
+    <p class="muted">노션 기록을 바탕으로 만든 정적 웹사이트 · <a href="../index.html#archive">전체 기록 보기</a></p>
+  </div>
+</footer>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <div class="lb-stage"><img class="lb-img" alt=""></div>
+  <div class="lb-bar">
+    <span class="lb-count"></span><span class="lb-caption"></span>
+    <a class="lb-open" target="_blank" rel="noopener" aria-label="원본 새 탭에서 열기">↗</a>
+  </div>
+  <button class="lb-btn lb-close" type="button" aria-label="닫기">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="이전 이미지">‹</button>
+  <button class="lb-btn lb-next" type="button" aria-label="다음 이미지">›</button>
+</div>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/vendor/prism/prism.min.js" defer></script>
+</body>
+</html>

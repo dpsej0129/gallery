@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2일차 내용정리 · 김태빈 포트폴리오</title>
+<meta name="description" content="01 변수 데이터의 재사용을 위해 불필요한 코드를 줄이고 가독성을 향상시키며 코드의 유지보수를 용이하게 하기위해 사용 오른쪽 데이터를 왼쪽 변수에 할당한다 &gt;&gt; 포스팃 a=2 b=3 c=a+b pr…">
+<meta property="og:title" content="2일차 내용정리 · 김태빈 포트폴리오">
+<meta property="og:description" content="01 변수 데이터의 재사용을 위해 불필요한 코드를 줄이고 가독성을 향상시키며 코드의 유지보수를 용이하게 하기위해 사용 오른쪽 데이터를 왼쪽 변수에 할당한다 &gt;&gt; 포스팃 a=2 b=3 c=a+b pr…">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/vendor/prism/prism-theme.css">
+</head>
+<body class="page-doc">
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">TB</span><span class="brand-name">김태빈</span></a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="../index.html#projects">프로젝트</a>
+      <a href="../index.html#archive">전체 기록</a>
+      <a href="../gallery.html">갤러리</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드 전환"><span class="ti-sun">☀︎</span><span class="ti-moon">☾</span></button>
+  </div>
+</header>
+<main id="main">
+  <div class="doc-hero" data-cat="notes">
+    <div class="wrap-narrow">
+      <nav class="crumbs" aria-label="경로"><a href="../index.html">홈</a><span>/</span><a href="../index.html#archive">전체 기록</a><span>/</span><span aria-current="page">2일차 내용정리</span></nav>
+      <div class="doc-icon" aria-hidden="true">💾</div>
+      <h1 class="doc-title">4. 2일차 내용정리</h1>
+      <div class="doc-meta"><span class="chip chip-notes">수업 기록</span><span class="meta-item">1학기</span><span class="meta-item">2일차</span><span class="meta-item">이미지 2장</span></div>
+    </div>
+  </div>
+  <article class="wrap-narrow doc-body notion">
+<h2 id="32033418-eb2d-8007-a110-f6a4d3a671ac">01 변수</h2><ul class="bulleted-list" id="32033418-eb2d-80c2-8d87-dbc3d29e356d"><li>데이터의 재사용을 위해 불필요한 코드를 줄이고 가독성을 향상시키며 코드의 유지보수를 용이하게 하기위해 사용</li></ul><ul class="bulleted-list" id="32033418-eb2d-80c3-8033-fbbeaf6649db"><li>오른쪽 데이터를 왼쪽 변수에 할당한다 &gt;&gt; 포스팃</li></ul><p id="32033418-eb2d-80c6-bd05-db23d661d5d5">a=2<br/>b=3<br/>c=a+b<br/>print(c)</p><h2 id="32033418-eb2d-8044-b0fc-dc8d485c9e08">02 변수 규칙(rule)</h2><ul class="bulleted-list" id="32033418-eb2d-804e-87c0-c3cd9b59f5e9"><li>파이썬은 많은 사람들이 사용하는 프로그래밍 언어</li></ul><ul class="bulleted-list" id="32033418-eb2d-800d-bb68-f04d5e8df142"><li>누가봐도 이게 무슨 변수를 의미하는지 쉽게 알아볼수있는 변수명을 쓰는게 국룰</li></ul><ul class="bulleted-list" id="32033418-eb2d-806a-ad56-f9f1ea809178"><li>총점 : totalscore=90, average_temperature=13</li></ul><ul class="bulleted-list" id="32033418-eb2d-8049-8044-c99c4a2d84c1"><li>줄일수있는 모음은 줄여라</li></ul><ul class="bulleted-list" id="32033418-eb2d-80ab-b117-c3f1ecc60ba4"><li>avg_temp=13</li></ul><ul class="bulleted-list" id="32033418-eb2d-8018-8e6c-f5dbc2a71535"><li>대소문자를 구분</li></ul><ul class="bulleted-list" id="32033418-eb2d-80d0-90b8-dd9b82d661bd"><li>myvar=10</li></ul><ul class="bulleted-list" id="32033418-eb2d-80d2-95b0-cc2681e97b15"><li>myVar=20<br/>서로 다른 변수 입니다.</li></ul><h2 id="32033418-eb2d-80b7-aee3-e8505e82bd8d">변수명은 절대로 숫자로 시작할 수 없음</h2><ul class="bulleted-list" id="32033418-eb2d-80fb-8e19-c79b49954981"><li>2a=10(절대안됨)</li></ul><h2 id="32033418-eb2d-8043-aced-f55d07cbd352">파이썬에서 특별한 기능을 하는 기능어는 변수명으로 사용 불가(30여개)</h2><p id="32033418-eb2d-8002-b1aa-d536ff49299b">import keyword<br/>print(keyword.kwlist)</p><h2 id="32033418-eb2d-80b3-96cc-da7298d00b98">03 데이터의 종류</h2><ol class="numbered-list" id="32033418-eb2d-809b-8654-c6c044f3d88d" start="1" type="1"><li>정수형 : 소수점이없는 숫자</li></ol><ul class="bulleted-list" id="32033418-eb2d-80de-b6a7-cfa46de5493e"><li>integer(인티져), int</li></ul><ul class="bulleted-list" id="32033418-eb2d-805f-a430-dd67389eecc4"><li>age=25 &gt;&gt;&gt;&gt; 25는 정수형 int입니다.</li></ul><ol class="numbered-list" id="32033418-eb2d-801f-b9af-c63ca04bb198" start="1" type="1"><li>실수형 : 소수점이 있는 숫자</li></ol><ul class="bulleted-list" id="32033418-eb2d-80fa-b1d7-fb7d9493aec0"><li>float(플롯), float</li></ul><ul class="bulleted-list" id="32033418-eb2d-80ec-89e2-f6e1b8224770"><li>pi=3.14</li></ul><ol class="numbered-list" id="32033418-eb2d-8001-8e0b-d54c03d0fd33" start="1" type="1"><li>문자형 : 텍스트</li></ol><ul class="bulleted-list" id="32033418-eb2d-8052-90c4-f9de757269ce"><li>string(스트링), str</li></ul><ul class="bulleted-list" id="32033418-eb2d-8006-b67d-c4c697029887"><li>name='성안고' (따옴표를 사용,",'상관없어요)</li></ul><h2 id="32033418-eb2d-80da-b186-f3cb72626ea7">04 문자열 슬라이싱</h2><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"/><script crossorigin="anonymous" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script><div class="code-block" data-lines="1"><div class="code-head"><span class="code-lang">Text</span><span class="code-meta">1줄</span><button class="code-copy" type="button">복사</button></div><pre class="language-none"><code class="language-none">name='apple'</code></pre></div><div class="code-block" data-lines="7"><div class="code-head"><span class="code-lang">Python</span><span class="code-meta">7줄</span><button class="code-copy" type="button">복사</button></div><pre class="language-python"><code class="language-python">name='apple'
+print(name[0])
+print(name[1])
+print(name[2])
+print(name[3])
+print(name[4])
+print(name[0:3])</code></pre></div><h2 id="32033418-eb2d-80d8-861a-d85944fc2044">05 문자열 연산</h2><ul class="bulleted-list" id="32033418-eb2d-80e4-bec8-d0b26ad3e445"><li>덧셈과, 곱셈이 가능한데, 사칙연산에서의 연산은 아니고,<br/>이어주고, 반복해준다는 의미로 사용</li></ul><div class="code-block" data-lines="4"><div class="code-head"><span class="code-lang">Text</span><span class="code-meta">4줄</span><button class="code-copy" type="button">복사</button></div><pre class="language-none"><code class="language-none">first_name='Wonhyeok'
+last_name='kim'
+full_name=first_name+last_name
+repeat=last_name*3</code></pre></div><div class="code-block" data-lines="2"><div class="code-head"><span class="code-lang">Python</span><span class="code-meta">2줄</span><button class="code-copy" type="button">복사</button></div><pre class="language-python"><code class="language-python">print(full_name)
+print(repeat)</code></pre></div><h2 id="32033418-eb2d-809b-af64-d1175e9d2b32">06 문자열 메서드</h2><ul class="bulleted-list" id="32033418-eb2d-809f-9308-d4dbe7e8471c"><li>메서드=함수이다.</li></ul><ul class="bulleted-list" id="32033418-eb2d-804b-9ed5-d759d464cb92"><li>편리하게 함수를 사용하기 위해.</li></ul><ul class="bulleted-list" id="32033418-eb2d-80a5-9095-eab64673d08c"><li>변수뒤에 .000() &gt;&gt;&gt; 요런 형태</li></ul><div class="code-block" data-lines="4"><div class="code-head"><span class="code-lang">Python</span><span class="code-meta">4줄</span><button class="code-copy" type="button">복사</button></div><pre class="language-python"><code class="language-python">sentence='I am So hungry.'
+upper_sentence=sentence.upper()
+lower_sentence=sentence.lower()
+print(upper_sentence,lower_sentence)</code></pre></div><h2 id="32033418-eb2d-807d-8de5-d242e7cfaed9">07 조건문</h2><p id="32033418-eb2d-8074-80eb-de1ae9cab444">if 조건:<br/>실행할 내용</p><div class="code-block" data-lines="7"><div class="code-head"><span class="code-lang">Python</span><span class="code-meta">7줄</span><button class="code-copy" type="button">복사</button></div><pre class="language-python"><code class="language-python">number=int(input('숫자를 입력해주세요.'))
+if number&gt;0:
+	print('당신께서 입력하신 숫자는 양수입니다.')
+if number&lt;0:
+	print('당신께서 입력하신 숫자는 음수입니다.')
+if number==0:
+	print('당신께서 입력하신 숫자는 0입니다.')</code></pre></div><h2 id="32033418-eb2d-80b2-9628-f2c6543ac904">08 다중조건문</h2><p id="32033418-eb2d-80a4-9d1d-dd40e92815c8">예시 : 성취도 산출 계산기프로그램<br/>if 조건:<br/>실행결과<br/>elif 조건:</p><div class="code-block" data-lines="13"><div class="code-head"><span class="code-lang">Python</span><span class="code-meta">13줄</span><button class="code-copy" type="button">복사</button></div><pre class="language-python"><code class="language-python">score=int(input('당신의 점수를 입력하세요.'))
+if score&gt;90:
+  print('당신의 성취도는 A에요.')
+elif score&gt;80:
+  print('당신의 성취도는 B에요.')
+elif score&gt;70:
+  print('당신의 성취도는 C에요.')
+elif score&gt;60:
+  print('당신의 성취도는 D에요.')
+elif score&gt;50:
+  print('당신의 성취도는 E에요.')
+else:
+  print('당신의 성취도는 F에요.')</code></pre></div><h2 id="32033418-eb2d-8070-b76c-e2448d63ba03">계산기 프로그램</h2><div class="code-block" data-lines="15"><div class="code-head"><span class="code-lang">Python</span><span class="code-meta">15줄</span><button class="code-copy" type="button">복사</button></div><pre class="language-python"><code class="language-python">first_number=float(input('더해질 숫자를 적어주세요.'))
+second_number=float(input('더할 숫자를 적어주세요.'))
+result=first_number+second_number
+print(result)
+answer=input('더 더하시겠습니까 [Y/N]')
+if answer=='Y' or answer=='y':
+	first_number=result
+	second_number=float(input('더 더할 숫자를 적어주세요.'))
+	result=first_number+second_number
+	print(result)
+elif answer=='N' or answer=='n':
+	first_number=float(input('더해질 숫자를 적어주세요.'))
+	second_number=float(input('더할 숫자를 적어주세요.'))
+	result=first_number+second_number
+	print(result)</code></pre></div><h3 id="32033418-eb2d-8004-9c33-ec3d215c98c8">느낀점</h3><p id="32033418-eb2d-8071-b6c8-ce176a5e158d">파이썬 기초 변수형, 자료형, 메서드, 조건문에 대해 배우고 그것들을 활용해 프로그램을 만드는 법을 배웠다 이러한 과정을 통해 간단한 계산기 프로그램을 만들었는데 이렇게 배운 것을 바로 활용할 수 있었다는 점이 좋았다 파이썬을 하나도 모르는 사람도 이해 할수가 있었던 것 같다</p><p class="spacer" id="32033418-eb2d-8076-9e18-f4f943264c7d">
+</p><h3 id="32033418-eb2d-80c5-9d16-eea2be940393">LED 브레드보드 사용 방법</h3><p id="32033418-eb2d-80d1-99c9-f5162e6ac49b">브레드보드는 밑에 +/-는 가로줄을 연결시켜주고 a b c d e를 연결시켜준다<br/></p><figure class="n-image" style="max-width:704px"><a aria-label="이미지 크게 보기" class="zoom" data-caption="" data-h="760" data-lightbox="" data-w="1554" href="../assets/img/image-9.webp"><img alt="2일차 내용정리 이미지" decoding="async" height="760" loading="lazy" sizes="(max-width: 760px) 100vw, 720px" src="../assets/img/image-9.webp" srcset="../assets/img/image-9-thumb.webp 720w, ../assets/img/image-9.webp 1554w" width="1554"/></a></figure><figure class="n-image" style="max-width:288px"><a aria-label="이미지 크게 보기" class="zoom" data-caption="" data-h="468" data-lightbox="" data-w="253" href="../assets/img/image-10.webp"><img alt="2일차 내용정리 이미지" decoding="async" height="468" loading="lazy" sizes="(max-width: 760px) 100vw, 720px" src="../assets/img/image-10.webp" srcset="../assets/img/image-10-thumb.webp 253w, ../assets/img/image-10.webp 253w" width="253"/></a></figure><p id="32033418-eb2d-80cc-853e-d17a6d5fe870">두 사진과 같이 설정한다면 빨간색 LED가 3초동안 켜져 있고 노란색 LED가 1초간 켜져 있고 초록색 LED가 1초간 켜져 있는 신호등을 만들 수 있다</p><p id="32033418-eb2d-8065-a7fa-eef18a096c9e">정격 전압을 구하는 법은 V =IR 이기 때문 V와 I를 알면 구할 수 있다</p>
+  </article>
+  <nav class="wrap-narrow prev-next" aria-label="이전·다음 기록">
+    <a class="pn pn-prev" href="03-day1-arduino.html"><span class="pn-label">← 이전 기록</span><span class="pn-title">💾 1일차 내용정리</span></a>
+    <a class="pn pn-next" href="05-day3-python-data.html"><span class="pn-label">다음 기록 →</span><span class="pn-title">💾 3일차 내용정리</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 김태빈 · 경안고등학교 공동교육과정 「로봇 소프트웨어개발」 디지털 포트폴리오</p>
+    <p class="muted">노션 기록을 바탕으로 만든 정적 웹사이트 · <a href="../index.html#archive">전체 기록 보기</a></p>
+  </div>
+</footer>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <div class="lb-stage"><img class="lb-img" alt=""></div>
+  <div class="lb-bar">
+    <span class="lb-count"></span><span class="lb-caption"></span>
+    <a class="lb-open" target="_blank" rel="noopener" aria-label="원본 새 탭에서 열기">↗</a>
+  </div>
+  <button class="lb-btn lb-close" type="button" aria-label="닫기">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="이전 이미지">‹</button>
+  <button class="lb-btn lb-next" type="button" aria-label="다음 이미지">›</button>
+</div>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/vendor/prism/prism.min.js" defer></script>
+</body>
+</html>

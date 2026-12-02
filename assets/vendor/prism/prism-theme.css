@@ -1,0 +1,13 @@
+/* Prism 토큰 색상 (어두운 코드 배경 전용) */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #7c8aa5; font-style: italic; }
+.token.punctuation { color: #a6b3cc; }
+.token.tag, .token.deleted, .token.namespace { color: #f472b6; }
+.token.attr-name, .token.property, .token.constant, .token.symbol { color: #fbbf24; }
+.token.boolean, .token.number { color: #fb923c; }
+.token.string, .token.char, .token.attr-value, .token.inserted, .token.selector { color: #86efac; }
+.token.operator, .token.entity, .token.url { color: #7dd3fc; }
+.token.atrule, .token.keyword { color: #c4b5fd; }
+.token.function, .token.class-name { color: #67e8f9; }
+.token.regex, .token.important, .token.variable { color: #fde68a; }
+.token.bold, .token.important { font-weight: 700; }
+.token.italic { font-style: italic; }

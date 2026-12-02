@@ -1,0 +1,132 @@
+{
+ "pages": [
+  {
+   "slug": "01-link-practice",
+   "title": "1. 링크넣기 실습"
+  },
+  {
+   "slug": "02-travel-plan",
+   "title": "2. 여행계획짜기 실습"
+  },
+  {
+   "slug": "03-day1-arduino",
+   "title": "3. 1일차 내용정리"
+  },
+  {
+   "slug": "04-day2-python-basics",
+   "title": "4. 2일차 내용정리"
+  },
+  {
+   "slug": "05-day3-python-data",
+   "title": "5. 3일차 내용정리"
+  },
+  {
+   "slug": "06-day5-sensors",
+   "title": "6. 5일차 내용정리"
+  },
+  {
+   "slug": "06b-canva-lighting",
+   "title": "캔바 사진 정리"
+  },
+  {
+   "slug": "07-day6-light-robot",
+   "title": "7. 6일차 내용정리"
+  },
+  {
+   "slug": "08-gear-ratio",
+   "title": "8. 기어비 구하기"
+  },
+  {
+   "slug": "08b-0506-ev3-gears",
+   "title": "8. 5/6일 정리"
+  },
+  {
+   "slug": "09-0513-ev3-line",
+   "title": "9. 5/13일 정리"
+  },
+  {
+   "slug": "10-0520-auto-light",
+   "title": "10. 5/20일 정리"
+  },
+  {
+   "slug": "11-0527-auto-light",
+   "title": "11. 5/27일 정리"
+  },
+  {
+   "slug": "12-semester1-record",
+   "title": "12. 1학기 생기부"
+  },
+  {
+   "slug": "13-0819-web-basics",
+   "title": "13. 8/19일 정리"
+  },
+  {
+   "slug": "13b-0826-vibe-coding",
+   "title": "13. 8/26일 정리"
+  },
+  {
+   "slug": "14-0902-html-qr",
+   "title": "14. 9/2일 정리"
+  },
+  {
+   "slug": "15-0909-meal-app",
+   "title": "15. 9/9일 정리"
+  },
+  {
+   "slug": "16-assessment-template",
+   "title": "16. 수행평가 양식"
+  },
+  {
+   "slug": "17-0918-meal-webapp",
+   "title": "17. 9/18일 정리"
+  },
+  {
+   "slug": "18-0922-pmi",
+   "title": "18. 9/22일 정리"
+  },
+  {
+   "slug": "19-0930-planner-deploy",
+   "title": "19. 9/30일 정리"
+  },
+  {
+   "slug": "20-1007-report-video",
+   "title": "20. 10/7일 정리"
+  },
+  {
+   "slug": "21-assessment-report",
+   "title": "21. 수행평가 보고서"
+  },
+  {
+   "slug": "22-1016-teachable-machine",
+   "title": "22. 10/16일 정리"
+  },
+  {
+   "slug": "23-1021-posture-idea",
+   "title": "23. 10/21일 정리"
+  },
+  {
+   "slug": "24-assessment-posture",
+   "title": "24. 수행평가 과제"
+  },
+  {
+   "slug": "25-research-reverse-engineering",
+   "title": "25. 개인 연구 자료 (Reverse Engineering/ rea, security-audit-skill)"
+  },
+  {
+   "slug": "26-1028-research",
+   "title": "26. 10/28일 정리"
+  },
+  {
+   "slug": "27-1104-security-audit",
+   "title": "27. 11/4일 정리"
+  },
+  {
+   "slug": "28-final-parking",
+   "title": "28. 마무리 과제"
+  },
+  {
+   "slug": "29-semester2-record",
+   "title": "29. 2학기생기부"
+  }
+ ]
+}
